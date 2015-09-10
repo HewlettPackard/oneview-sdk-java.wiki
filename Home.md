@@ -7,6 +7,26 @@ HP OneView is a fresh approach to converged infrastructure management, inspired 
 Text here
 
 ##Additional resources
+###HP OneView Python Library
+HP OneView Python library source code, updates and issues tracker
+
+
+
+HP OneView Documentation on the HP Enterprise Information Library•HP OneView Release Notes
+•HP OneView Support Matrix
+• HP OneView Installation Guide 
+•HP OneView User Guide
+•HP OneView Online Help
+•HP OneView REST API Reference
+•HP OneView Firmware Management White Paper
+•HP OneView Deployment and Management White Paper
+
+
+
+HP Virtual Connect Documentation•Virtual Connect Command Line User Guide
+•Virtual Connect Enterprise Manager User Guide
+•Virtual Connect Enterprise Manager Command Line User Guide
+
 #### HP OneView Community
 * [HP OneView Community Forums](http://www.hp.com/go/oneviewcommunity)
 
