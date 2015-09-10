@@ -30,8 +30,8 @@ SDK is packaged as maven project "oneview-sdk-java-lib" and delivered. The maven
 Software Requirement:
 
 Jdk 1.7 to compile and run SDK APIs Openssl and maven
-<pre>
 Steps to generate keystore and truststore:
+<pre>
 1. Fetch CA certificate of server
     openssl s_client -host <<IP_Address>> -port <<PortNumber>>
     Where port number is 443
