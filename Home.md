@@ -11,15 +11,15 @@ Features:
 
 In summary, this version of SDK covers following 3 features:
 
-1.REST API:
+1. REST API:
 
 The most commonly used REST APIs of OneView are covered in this version of SDK. Resources like Network, Network Set, Logical Interconnect Group, Enclosure Group, Enclosure, Storage System, Storage Pool, Storage Volume Template, Storage Volumes, Server Profiles and Firmware are part of SDK. Additionally, get calls for Logical Interconnect, Uplink Sets, Interconnects and Server Hardware are included .
 
-2.Listening on SCMB messages and metrics Data:
+2. Listening on SCMB messages and metrics Data:
 
 SDK has APIs to listen on SCMB (State Change Message Bus) and MSMB (Metric Service Message Bus) messages and notify the consumers.
 
-3.Sample programs:
+3. Sample programs:
 
 To get started quickly, this SDK is bundled with sample programs under maven "samples" project. Users can leverage a majority of the code in sample programs to start using the SDK. The SDK includes sample programs for resources like Network, Network Set, Logical Interconnect Group, Enclosure Group, Enclosure, Storage System, Storage Pool, Storage Volume Template, Storage Volumes, Server Profiles, firmware, SCMB and MSMB modules.
 
