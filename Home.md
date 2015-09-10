@@ -30,6 +30,7 @@ SDK is packaged as maven project "oneview-sdk-java-lib" and delivered. The maven
 Software Requirement:
 
 Jdk 1.7 to compile and run SDK APIs Openssl and maven
+
 Steps to generate keystore and truststore:
 <pre>
 1. Fetch CA certificate of server
@@ -52,8 +53,23 @@ Steps to generate keystore and truststore:
     Example: keytool -importkeystore –destkeystore KeyStore – srckeystore myclient.p12 -srcstoretype 
 </pre>
 
+How to create SDK library:
+<pre>
+1. download the git projects to your local development environment
+2. run "mvn clean install" from top level pom.xml directory
+3. Above step creates SDK library as a jar file
+</pre>
+
+How to run samples:
+<pre>
+1. setup "samples" project as maven project. This is sub project. It has dependency has "oneview-sdk-java-lib" project.
+2. Create truststore and keystore as mentioned above. These are currently placed in src/main/resource. But user is free to change the location
+3. Edit SampleRestParam.java file to set appliance IP and credentials.
+4. Run any of the sample programs.
+</pre>
+
 ##Sample Scripts
-> Text here
+Text here
 
 ##Additional resources
 ####HP OneView Python Library
