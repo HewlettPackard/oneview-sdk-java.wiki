@@ -32,6 +32,24 @@ Software Requirement:
 Jdk 1.7 to compile and run SDK APIs Openssl and maven
 
 Steps to generate keystore and truststore:
+`1. Fetch CA certificate of server
+    openssl s_client -host <<IP_Address>> -port <<PortNumber>>
+    Where port number is 443
+    Example:
+    openssl s_client –host 15.199.201.9 –port 443
+    Save Server Certificate from -----BEGIN CERTIFICATE----- to -----END CERTIFICATE----- as default-server.crt   
+2. Fetch client cert and key from rest API using rest client,
+    https://<<IP_Address>>rest/certificates/client/rabbitmq/keypair/default
+    store the base64SSLKeyData as default-client.key
+    store the base64SSLCertData as default-client.crt
+3. Added Server Cert as follows:
+    keytool -import -v -trustcacerts -alias myservercert -file <<servercert>> -keystore <<TrustStorePath>>
+    Example: keytool -import -v -trustcacerts -alias myservercert –file default-server.crt -keystore TrustStore
+4. Added Client Cert as Follows:
+    openssl pkcs12 -export -name myclientcert -in default-client.crt -inkey default-client.key -out myclient.p12
+4. Generate Key Store for client
+    keytool -importkeystore -destkeystore <<KeyStorePath>> -srckeystore <<SrcKeyStorePath .P12 file>> -srcstoretype pkcs12 -alias myclientcert 
+    Example: keytool -importkeystore –destkeystore KeyStore – srckeystore myclient.p12 -srcstoretype `
 
 
 ##Sample Scripts
