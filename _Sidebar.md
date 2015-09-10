@@ -4,6 +4,6 @@
 * [Sample Scripts](https://github.com/HewlettPackard/oneview-sdk-java/wiki#sample_scripts)
 * [Aditional Resources](https://github.com/HewlettPackard/oneview-sdk-java/wiki#additional_resources)
 * SDK API Reference
-** NetworkClient
-** EnclosureClient
-** ServerProfileClient 
+    * NetworkClient
+    * EnclosureClient
+    * ServerProfileClient 
