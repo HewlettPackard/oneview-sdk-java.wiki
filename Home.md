@@ -3,6 +3,37 @@ Welcome to the oneview-sdk-java wiki!
 ##Introduction
 HP OneView is a fresh approach to converged infrastructure management, inspired by the way you expect to work, with a single integrated view of your IT infrastructure. While HP OneView provides an easy and intuitive web user interface, not all administrators like to manage their infrastructure with a GUI.
 
+The Java SDK for HP OneView enables Java developers to easily build integration and scalable solutions with HP OneView. SDK provides client API's to consume OneView REST API's.
+
+This version of SDK is built against HP OneView v1.20.
+
+Features:
+
+In summary, this version of SDK covers following 3 features:
+
+1.REST API:
+
+The most commonly used REST APIs of OneView are covered in this version of SDK. Resources like Network, Network Set, Logical Interconnect Group, Enclosure Group, Enclosure, Storage System, Storage Pool, Storage Volume Template, Storage Volumes, Server Profiles and Firmware are part of SDK. Additionally, get calls for Logical Interconnect, Uplink Sets, Interconnects and Server Hardware are included .
+
+2.Listening on SCMB messages and metrics Data:
+
+SDK has APIs to listen on SCMB (State Change Message Bus) and MSMB (Metric Service Message Bus) messages and notify the consumers.
+
+3.Sample programs:
+
+To get started quickly, this SDK is bundled with sample programs under maven "samples" project. Users can leverage a majority of the code in sample programs to start using the SDK. The SDK includes sample programs for resources like Network, Network Set, Logical Interconnect Group, Enclosure Group, Enclosure, Storage System, Storage Pool, Storage Volume Template, Storage Volumes, Server Profiles, firmware, SCMB and MSMB modules.
+
+Release Name:
+
+SDK is packaged as maven project "oneview-sdk-java-lib" and delivered. The maven "samples" project contains SDK samples.
+
+Software Requirement:
+
+Jdk 1.7 to compile and run SDK APIs Openssl and maven
+
+Steps to generate keystore and truststore:
+
+
 ##Sample Scripts
 Text here
 
