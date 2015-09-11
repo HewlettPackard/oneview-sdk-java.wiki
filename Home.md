@@ -1,7 +1,7 @@
 Welcome to the HP OneView SDK Java wiki!
 
 ##Introduction
-HP OneView is a fresh approach to converged infrastructure management, inspired by the way you expect to work, with a single integrated view of your IT infrastructure. While HP OneView provides an easy and intuitive web user interface, not all administrators like to manage their infrastructure with a GUI.
+HP OneView is a fresh approach to converged infrastructure management, inspired by the way you expect to work, with a single integrated view of your IT infrastructure.
 
 The Java SDK for HP OneView enables Java developers to easily build integration and scalable solutions with HP OneView. SDK provides client API's to consume OneView REST API's.
 
@@ -9,7 +9,7 @@ This version of SDK is built against HP OneView v1.20.
 
 Features:
 
-In summary, this version of SDK covers following 3 features:
+In summary, this version of SDK covers the following three features:
 
 1.REST API:
 
