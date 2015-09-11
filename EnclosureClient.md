@@ -1,5 +1,5 @@
 Example:
-
+<pre>
  /* 
   * This is a sample program to consume the blade server of HP OneView 
   * It invokes APIs of EnclosureClient which is in sdk library to perform GET/PUT/POST/DELETE 
@@ -29,3 +29,4 @@ Example:
          client.updateEnclosure(); 
          client.deleteEnclosure();
      }
+</pre>
