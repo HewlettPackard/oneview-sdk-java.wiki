@@ -1,5 +1,5 @@
 <pre>
- /** 
+     /** 
       * The module aids in fetching the Network details for the specified Network 
       * resourceId. 
       *  
@@ -134,7 +134,7 @@
 Example:
 <pre>
 
-/* 
+ /* 
   * This is a sample program to consume ethernet networks resource of HP OneView 
   * It invokes APIs of NetworkClient which is in sdk library to perform GET/PUT/POST/DELETE 
   * operations on ethernet networks resource 
