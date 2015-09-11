@@ -6,4 +6,4 @@
 * SDK API Reference
     * [NetworkClient](https://github.com/HewlettPackard/oneview-sdk-java/wiki/NetworkClient)
     * [EnclosureClient](https://github.com/HewlettPackard/oneview-sdk-java/wiki/EnclosureClient)
-    * [ServerrofileClientP](https://github.com/HewlettPackard/oneview-sdk-java/wiki/ServerrofileClientP)
+    * [ServerProfileClient](https://github.com/HewlettPackard/oneview-sdk-java/wiki/ServerProfileClient)
