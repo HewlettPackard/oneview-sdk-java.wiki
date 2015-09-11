@@ -133,6 +133,13 @@
 
 Example:
 <pre>
+
+/* 
+  * This is a sample program to consume ethernet networks resource of HP OneView 
+  * It invokes APIs of NetworkClient which is in sdk library to perform GET/PUT/POST/DELETE 
+  * operations on ethernet networks resource 
+  */ 
+
 // Main 
      public static void main(final String[] args) throws Exception { 
          init(); 
