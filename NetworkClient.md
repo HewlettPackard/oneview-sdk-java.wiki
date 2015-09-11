@@ -153,4 +153,5 @@ Example:
          client.deleteNetwork(); 
          client.createNetworkInBulk(); 
          client.createNetworkUsingJsonRequest(); 
+     }
 </pre>
