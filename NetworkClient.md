@@ -1,4 +1,10 @@
+**getNetworkById**
 <pre>
+  client.getNetworkById(); 
+</pre>
+
+<pre>
+
  {
      /** 
       * The module aids in fetching the Network details for the specified Network 
