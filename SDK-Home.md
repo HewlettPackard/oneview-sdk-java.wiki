@@ -39,12 +39,12 @@
         * 5.1.2 TODO
     * 5.2 Network
         * 5.2.1 getNetwork
-* 3.1.1.1   getNetworkById
-* 3.1.1.2 getNetworkByName
-        * 5.2.2      getAllNetwork
-        * 5.2.3      createNetwork
-        * 5.2.4      updateNetwork
-        * 5.2.5      deleteNetwork
+                * 3.1.1.1 getNetworkById
+                * 3.1.1.2 getNetworkByName
+        * 5.2.2 getAllNetwork
+        * 5.2.3 createNetwork
+        * 5.2.4 updateNetwork
+        * 5.2.5 deleteNetwork
     * 5.3 ServerProfile
         * 5.3.1
         * 5.3.2
