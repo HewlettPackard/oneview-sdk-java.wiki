@@ -39,8 +39,8 @@
         * 5.1.2 TODO
     * 5.2 Network
         * 5.2.1 getNetwork
-                * 5.2.1.1 getNetworkById
-                * 5.2.1.2 getNetworkByName
+        * 5.2.1.1 getNetworkById
+        * 5.2.1.2 getNetworkByName
         * 5.2.2 getAllNetwork
         * 5.2.3 createNetwork
         * 5.2.4 updateNetwork
