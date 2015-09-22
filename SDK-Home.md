@@ -4,7 +4,7 @@
 * 2. Getting Started
 * 2. SDK API Reference
     * 2.1 Network
-2.1.1      getNetwork
+        * 2.1.1 getNetwork
 2.1.2 getAllNetwork
 2.1.3 createNetwork
 2.1.4 updateNetwork
