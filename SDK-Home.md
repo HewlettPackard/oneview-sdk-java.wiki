@@ -118,11 +118,11 @@ How to run samples:
 4. Run any of the sample programs.
 </pre>
 
-## 2.1 Network
+###  2.1 Network
 The "Network.java" is a data transfer object (DTO) contains the information used to represent a vlan in the system. It is passed in to the add/update network REST api, as well as the add/update network through java client api.
 The "NetworkClient.java" is an interface which exposes list of java API's for accessing Network REST Resource. The following list are the API's for the user.
 
-## 2.1.1 getNetwork
+#### 2.1.1 getNetwork
 The API aids in fetching the Network details for the specified Network resourceId.
 <pre>
 public Network getNetwork(final RestParams params, final String resourceId);
