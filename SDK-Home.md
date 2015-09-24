@@ -1,6 +1,6 @@
 ## Contents
 
-* 1. Overview
+* 1. 
 * 2. Getting Started
 * 2. SDK API Reference
     * 2.1 Network
