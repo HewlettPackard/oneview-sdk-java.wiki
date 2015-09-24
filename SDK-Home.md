@@ -1,6 +1,6 @@
 ## Contents
 
-* 1. [Overview](https://github.com/HewlettPackard/oneview-sdk-java/wiki/SDK-Home#1._Overview)
+* 1. Overview
 * 2. Getting Started
 * 2. SDK API Reference
     * 2.1 Network
@@ -117,3 +117,24 @@ How to run samples:
 3. Edit SampleRestParam.java file to set appliance IP and credentials.
 4. Run any of the sample programs.
 </pre>
+
+## 2.1 Network
+<pre>
+The "Network.java" is a data transfer object (DTO) contains the information used to represent a vlan in the system. It is passed in to the add/update network REST api, as well as the add/update network through java client api.
+The "NetworkClient.java" is an interface which exposes list of java API's for accessing Network REST Resource. The following list are the API's for the user.
+
+## 2.1.1 getNetwork
+The API aids in fetching the Network details for the specified Network resourceId.
+
+public Network getNetwork(final RestParams params, final String resourceId);
+                                                
+where, 
+params - is RestParams object containing the connection details
+resourceId  - is the resourceId for Network as seen in HP OneView
+returns  - networkDto which is a object containing the Network details
+
+## 2.1.2 getAllNetwork
+## 2.1.3 createNetwork
+## 2.1.4 updateNetwork
+## 2.1.5 deleteNetwork
+
