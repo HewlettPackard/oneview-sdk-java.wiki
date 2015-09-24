@@ -1,6 +1,6 @@
 ## Contents
 
-* 1. [Overview](https://github.com/HewlettPackard/oneview-sdk-java/wiki/SDK-Home#1. Overview)
+* 1. [Overview](https://github.com/HewlettPackard/oneview-sdk-java/wiki/SDK-Home#1.-Overview)
 * 2. Getting Started
 * 2. SDK API Reference
     * 2.1 Network
