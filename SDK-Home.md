@@ -126,12 +126,12 @@ The "NetworkClient.java" is an interface which exposes list of java API's for ac
 The API aids in fetching the Network details for the specified Network resourceId.
 <pre>
 public Network getNetwork(final RestParams params, final String resourceId);
-                                                
+</pre>                                                
 where, 
 params - is RestParams object containing the connection details
 resourceId  - is the resourceId for Network as seen in HP OneView
 returns  - networkDto which is a object containing the Network details
-</pre>
+
 #### 2.1.2 getAllNetwork
 #### 2.1.3 createNetwork
 #### 2.1.4 updateNetwork
@@ -159,14 +159,46 @@ returns  - networkDto which is a object containing the Network details
 ## 5. Samples
 ### 5.1 Common APIs and Objects
 #### 5.1.1 RestParams
+RestParams object holds appliance credential properties. This object needs to be populated before making any SDK API calls.
+Below sample line of code creates and returns the RestParams object.
+<pre>                                                                
+params = HPOneViewCredential.createCredentials();
+</pre>                                                                
+You can see this line of code before invoking any SDK APIs.
+
 #### 5.1.2 TODO
 ### 5.2 Network
+NetworkClientSample is a sample program to consume ethernet networks resource of HP OneView.
+It invokes APIs of NetworkClient which is in sdk library to perform GET/PUT/POST/DELETE operations on ethernet networks resource.
 #### 5.2.1 getNetwork
+User can get the Network DTO by using resourceId or name.
 ##### 5.2.1.1 getNetworkById
+<pre>
+networkDto = networkClient.getNetwork(params, resourceId);
+</pre>
+where resourceId is Network resource id
 ##### 5.2.1.2 getNetworkByName
+<pre>
+networkDto = networkClient.getNetworkByName(params, resourceName);
+</pre>
 #### 5.2.2 getAllNetwork
 #### 5.2.3 createNetwork
 #### 5.2.4 updateNetwork
+Before updating, get the Network resource that you are planning to update by using
+networkDto = networkClient.getNetworkByName(params, resourceName);
+then make some changes to DTO
+Example:
+<pre>
+networkDto.setName(resourceName + "_updated");
+</pre>
+then invoke updateNetwork API by calling
+<pre>
+taskResourceV2 = networkClient.updateNetwork(params, resourceId, networkDto, false, false);
+</pre>                                                                
+Most asynchronous methods return task resource object to user. More details about task resource can be
+found the HP OneView online documentation.
+SDK will monitor the task resource to check whether update task is completed or not.
+User then can make GET call to retrieve the updated Network resource.
 #### 5.2.5 deleteNetwork
 ### 5.3 ServerProfile
 #### 5.3.1
