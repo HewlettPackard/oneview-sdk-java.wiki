@@ -1,7 +1,58 @@
-Welcome to the HP OneView SDK Java wiki!
+## Contents
 
-##Introduction
+* 1. Overview
+* 2. Getting Started
+* 2. SDK API Reference
+    * 2.1 Network
+        * 2.1.1 getNetwork
+        * 2.1.2 getAllNetwork
+        * 2.1.3 createNetwork
+        * 2.1.4 updateNetwork
+        * 2.1.5 deleteNetwork
+    * 2.2 ServerProfile
+        * 2.2.1 getServerProfile
+        * 2.2.2 getAllServerProfile
+        * 2.2.3 createServerProfile
+        * 2.2.4 updateServerProfile
+        * 2.2.5 deleteServerProfile
+    * 2.3 TODO
+        * 2.3.1 TODO     
+        * ...
+    * 2.4 TODO
+        * 2.4.1 TODO
+        * ...             
+        * ...                                
+        * ....                            
+* 3. Listening on messages
+    * 3.1 State change message bus (SCMB)
+        * 3.1.1 TODO
+    * 3.2 Metrics Streaming message bus (MSMB)
+        * 3.2.1 TODO
+* 4. Exceptions and Logging
+    * 4.1 Exceptions
+        * 4.1.1 TODO
+    * 4.2 Logging
+        * 4.2.1 TODO     
+* 5. Samples
+    * 5.1 Common APIs and Objects
+        * 5.1.1 RestParams
+        * 5.1.2 TODO
+    * 5.2 Network
+        * 5.2.1 getNetwork
+        * 5.2.1.1 getNetworkById
+        * 5.2.1.2 getNetworkByName
+        * 5.2.2 getAllNetwork
+        * 5.2.3 createNetwork
+        * 5.2.4 updateNetwork
+        * 5.2.5 deleteNetwork
+    * 5.3 ServerProfile
+        * 5.3.1
+        * 5.3.2
+
+## 1. Overview
 HP OneView is a fresh approach to converged infrastructure management, inspired by the way you expect to work, with a single integrated view of your IT infrastructure.
+
+##### Java SDK for HP OneView:
 
 The Java SDK for HP OneView enables Java developers to easily build integration and scalable solutions with HP OneView. SDK provides client API's to consume OneView REST API's.
 
@@ -9,7 +60,7 @@ This version of SDK is built against HP OneView v1.20.
 
 Features:
 
-In summary, this version of SDK covers the following three features:
+In summary, this version of SDK covers following 3 features:
 
 1.REST API:
 
@@ -27,6 +78,7 @@ Release Name:
 
 SDK is packaged as maven project "oneview-sdk-java-lib" and delivered. The maven "samples" project contains SDK samples.
 
+## 2. Getting Started
 Software Requirement:
 
 Jdk 1.7 to compile and run SDK APIs Openssl and maven
@@ -68,29 +120,88 @@ How to run samples:
 4. Run any of the sample programs.
 </pre>
 
-##Sample Scripts
-Text here
+###  2.1 Network
+The "Network.java" is a data transfer object (DTO) contains the information used to represent a vlan in the system. It is passed in to the add/update network REST api, as well as the add/update network through java client api.
+The "NetworkClient.java" is an interface which exposes list of java API's for accessing Network REST Resource. The following list are the API's for the user.
 
-##Additional resources
-####HP OneView Python Library
-* [HP OneView Python library source code, updates and issues tracker](https://github.com/HewlettPackard/python-hpOneView)
+#### 2.1.1 getNetwork
+The API aids in fetching the Network details for the specified Network resourceId.
+<pre>
+public Network getNetwork(final RestParams params, final String resourceId);
+</pre>                                                
+where, 
+params - is RestParams object containing the connection details
+resourceId  - is the resourceId for Network as seen in HP OneView
+returns  - networkDto which is a object containing the Network details
 
-####HP OneView Documentation on the HP Enterprise Information Library
-* [HP OneView Release Notes](http://h17007.www1.hp.com/us/en/enterprise/converged-infrastructure/info-library/index.aspx?solution=oneview#.VfFWWnnou1s)
-* [HP OneView Support Matrix](http://h17007.www1.hp.com/us/en/enterprise/converged-infrastructure/info-library/index.aspx?solution=oneview#.VfFWnnnou1s)
-* [HP OneView Installation Guide](http://h17007.www1.hp.com/us/en/enterprise/converged-infrastructure/info-library/index.aspx?solution=oneview#.VfFWu3nou1s)
-* [HP OneView User Guide](http://h17007.www1.hp.com/us/en/enterprise/converged-infrastructure/info-library/index.aspx?solution=oneview#.VfFW8Xnou1s)
-* [HP OneView Online Help](http://h17007.www1.hp.com/us/en/enterprise/converged-infrastructure/info-library/index.aspx?solution=oneview#.VfFXB3nou1s)
-* [HP OneView REST API Reference](http://h17007.www1.hp.com/us/en/enterprise/converged-infrastructure/info-library/index.aspx?solution=oneview#.VfFXJ3nou1s)
-* [HP OneView Firmware Management White Paper](http://h17007.www1.hp.com/us/en/enterprise/converged-infrastructure/info-library/index.aspx?solution=oneview#.VfFXQXnou1s)
-* [HP OneView Deployment and Management White Paper](http://h17007.www1.hp.com/us/en/enterprise/converged-infrastructure/info-library/index.aspx?solution=oneview#.VfFXYnnou1s)
+#### 2.1.2 getAllNetwork
+#### 2.1.3 createNetwork
+#### 2.1.4 updateNetwork
+#### 2.1.5 deleteNetwork
+### 2.2 ServerProfile
+#### 2.2.1 getServerProfile
+#### 2.2.2 getAllServerProfile
+#### 2.2.3 createServerProfile
+#### 2.2.4 updateServerProfile
+#### 2.2.5 deleteServerProfile
+### 2.3 TODO
+#### 2.3.1 TODO     
+### 2.4 TODO
+#### 2.4.1 TODO             
+## 3. Listening on messages
+### 3.1 State change message bus (SCMB)
+#### 3.1.1 TODO
+### 3.2 Metrics Streaming message bus (MSMB)
+#### 3.2.1 TODO
+## 4. Exceptions and Logging
+### 4.1 Exceptions
+#### 4.1.1 TODO
+### 4.2 Logging
+#### 4.2.1 TODO     
+## 5. Samples
+### 5.1 Common APIs and Objects
+#### 5.1.1 RestParams
+RestParams object holds appliance credential properties. This object needs to be populated before making any SDK API calls.
+Below sample line of code creates and returns the RestParams object.
+<pre>                                                                
+params = HPOneViewCredential.createCredentials();
+</pre>                                                                
+You can see this line of code before invoking any SDK APIs.
 
-####HP Virtual Connect Documentation
-* [Virtual Connect Command Line User Guide](http://www8.hp.com/us/en/products/servers/bladesystem/virtual-connect.html)
-* [Virtual Connect Enterprise Manager User Guide](http://www8.hp.com/us/en/products/servers/bladesystem/virtual-connect.html)
-* [Virtual Connect Enterprise Manager Command Line User Guide](http://www8.hp.com/us/en/products/servers/bladesystem/virtual-connect.html)
-
-#### HP OneView Community
-* [HP OneView Community Forums](http://www.hp.com/go/oneviewcommunity)
-
-Learn more about HP OneView at [hp.com/go/HPOneView](hp.com/go/HPOneView)
+#### 5.1.2 TODO
+### 5.2 Network
+NetworkClientSample is a sample program to consume ethernet networks resource of HP OneView.
+It invokes APIs of NetworkClient which is in sdk library to perform GET/PUT/POST/DELETE operations on ethernet networks resource.
+#### 5.2.1 getNetwork
+User can get the Network DTO by using resourceId or name.
+##### 5.2.1.1 getNetworkById
+<pre>
+networkDto = networkClient.getNetwork(params, resourceId);
+</pre>
+where resourceId is Network resource id
+##### 5.2.1.2 getNetworkByName
+<pre>
+networkDto = networkClient.getNetworkByName(params, resourceName);
+</pre>
+#### 5.2.2 getAllNetwork
+#### 5.2.3 createNetwork
+#### 5.2.4 updateNetwork
+Before updating, get the Network resource that you are planning to update by using
+networkDto = networkClient.getNetworkByName(params, resourceName);
+then make some changes to DTO
+Example:
+<pre>
+networkDto.setName(resourceName + "_updated");
+</pre>
+then invoke updateNetwork API by calling
+<pre>
+taskResourceV2 = networkClient.updateNetwork(params, resourceId, networkDto, false, false);
+</pre>                                                                
+Most asynchronous methods return task resource object to user. More details about task resource can be
+found the HP OneView online documentation.
+SDK will monitor the task resource to check whether update task is completed or not.
+User then can make GET call to retrieve the updated Network resource.
+#### 5.2.5 deleteNetwork
+### 5.3 ServerProfile
+#### 5.3.1
+#### 5.3.2
