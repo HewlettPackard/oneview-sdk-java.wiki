@@ -5,7 +5,7 @@
 * 2. SDK API Reference
     * 2.1 Network
         * 2.1.1 getNetwork
-        * 2.1.2 getAllNetwork
+        * 2.1.2 getAllNetworks
         * 2.1.3 createNetwork
         * 2.1.4 updateNetwork
         * 2.1.5 deleteNetwork
@@ -15,9 +15,12 @@
         * 2.2.3 createServerProfile
         * 2.2.4 updateServerProfile
         * 2.2.5 deleteServerProfile
-    * 2.3 TODO
-        * 2.3.1 TODO     
-        * ...
+    * 2.3 Enclosure
+        * 2.3.1 getEnclosure   
+        * 2.3.2 getAllEnclosures
+        * 2.3.3 createEnclosure
+        * 2.3.4 updateEnclosure
+        * 2.3.5 deleteEnclosure
     * 2.4 TODO
         * 2.4.1 TODO
         * ...             
