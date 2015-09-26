@@ -54,25 +54,25 @@ HP OneView is a fresh approach to converged infrastructure management, inspired 
 
 ##### Java SDK for HP OneView:
 
-The Java SDK for HP OneView enables Java developers to easily build integration and scalable solutions with HP OneView. SDK provides client API's to consume OneView REST API's.
+The Java SDK for HP OneView enables Java developers to easily build integration and scalable solutions with HP OneView. The SDK provides client APIs to consume OneView REST APIs.
 
 This version of SDK is built against HP OneView v1.20.
 
 ##### Features:
 
-In summary, this version of SDK covers following 3 features:
+In summary, this version of SDK covers the following three features:
 
 ##### 1.REST API:
 
-The most commonly used REST APIs of OneView are covered in this version of SDK. Resources like Network, Network Set, Logical Interconnect Group, Enclosure Group, Enclosure, Storage System, Storage Pool, Storage Volume Template, Storage Volumes, Server Profiles and Firmware are part of SDK. Additionally, get calls for Logical Interconnect, Uplink Sets, Interconnects and Server Hardware are included .
+The most commonly used REST APIs of OneView are covered in this version of SDK. Resources like Network, Network Set, Logical Interconnect Group, Enclosure Group, Enclosure, Storage System, Storage Pool, Storage Volume Template, Storage Volumes, Server Profiles, and Firmware are part of SDK. Additionally, get calls for Logical Interconnect, Uplink Sets, Interconnects, and Server Hardware are included.
 
-##### 2.Listening on SCMB messages and metrics Data:
+##### 2.Listening on SCMB messages and metrics data:
 
 SDK has APIs to listen on SCMB (State Change Message Bus) and MSMB (Metric Service Message Bus) messages and notify the consumers.
 
 ##### 3.Sample programs:
 
-To get started quickly, this SDK is bundled with sample programs under maven "samples" project. Users can leverage a majority of the code in sample programs to start using the SDK. The SDK includes sample programs for resources like Network, Network Set, Logical Interconnect Group, Enclosure Group, Enclosure, Storage System, Storage Pool, Storage Volume Template, Storage Volumes, Server Profiles, firmware, SCMB and MSMB modules.
+To get started quickly, this SDK is bundled with sample programs under maven "samples" project. Users can leverage a majority of the code in sample programs to start using the SDK. The SDK includes sample programs for resources like Network, Network Set, Logical Interconnect Group, Enclosure Group, Enclosure, Storage System, Storage Pool, Storage Volume Template, Storage Volumes, Server Profiles, firmware, SCMB, and MSMB modules.
 
 ##### Release Name:
 
@@ -81,7 +81,7 @@ SDK is packaged as maven project "oneview-sdk-java-lib" and delivered. The maven
 ## 2. Getting Started
 ##### Software Requirement:
 
-Jdk 1.7 to compile and run SDK APIs Openssl and maven
+Jdk 1.7 to compile and run SDK APIs Openssl and maven.
 
 ##### Steps to generate keystore and truststore:
 <pre>
@@ -98,7 +98,7 @@ Jdk 1.7 to compile and run SDK APIs Openssl and maven
 3. Added Server Cert as follows:
     keytool -import -v -trustcacerts -alias myservercert -file <<servercert>> -keystore <<TrustStorePath>>
     Example: keytool -import -v -trustcacerts -alias myservercert –file default-server.crt -keystore TrustStore
-4. Added Client Cert as Follows:
+4. Added Client Cert as follows:
     openssl pkcs12 -export -name myclientcert -in default-client.crt -inkey default-client.key -out myclient.p12
 5. Generate Key Store for client
     keytool -importkeystore -destkeystore <<KeyStorePath>> -srckeystore <<SrcKeyStorePath .P12 file>> -srcstoretype pkcs12 -alias myclientcert 
@@ -107,25 +107,24 @@ Jdk 1.7 to compile and run SDK APIs Openssl and maven
 
 ##### How to create SDK library:
 <pre>
-1. download the git projects to your local development environment
-2. run "mvn clean install" from top level pom.xml directory
-3. Above step creates SDK library as a jar file
+1. Download the git projects to your local development environment.
+2. Run "mvn clean install" from top level pom.xml directory. This step creates SDK library as a jar file.
 </pre>
 
 ##### How to run samples:
 <pre>
-1. setup "samples" project as maven project. This is sub project. It has dependency has "oneview-sdk-java-lib" project.
-2. Create truststore and keystore as mentioned above. These are currently placed in src/main/resource. But user is free to change the location
+1. Setup "samples" project as maven project. This is a sub project. It has dependency has "oneview-sdk-java-lib" project.
+2. Create truststore and keystore as mentioned above. These are currently placed in src/main/resource. But user is free to change the location.
 3. Edit SampleRestParam.java file to set appliance IP and credentials.
 4. Run any of the sample programs.
 </pre>
 
 ###  2.1 Network
-The "Network.java" is a data transfer object (DTO) contains the information used to represent a vlan in the system. It is passed in to the add/update network REST api, as well as the add/update network through java client api.
-The "NetworkClient.java" is an interface which exposes list of java API's for accessing Network REST Resource. The following list are the API's for the user.
+The "Network.java" is a data transfer object (DTO) that contains the information used to represent a vlan in the system. It is passed to the add/update network REST api, and the add/update network through java client api.
+The "NetworkClient.java" is an interface which exposes list of java API's for accessing Network REST Resource. The following list are the APIs for the user.
 
 #### 2.1.1 getNetwork
-The API aids in fetching the Network details for the specified Network resourceId.
+The API aids in fetching the network details for the specified network resourceId.
 <pre>
 public Network getNetwork(final RestParams params, final String resourceId);
                                                 
