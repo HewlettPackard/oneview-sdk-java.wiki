@@ -58,32 +58,32 @@ The Java SDK for HP OneView enables Java developers to easily build integration 
 
 This version of SDK is built against HP OneView v1.20.
 
-Features:
+##### Features:
 
 In summary, this version of SDK covers following 3 features:
 
-1.REST API:
+##### 1.REST API:
 
 The most commonly used REST APIs of OneView are covered in this version of SDK. Resources like Network, Network Set, Logical Interconnect Group, Enclosure Group, Enclosure, Storage System, Storage Pool, Storage Volume Template, Storage Volumes, Server Profiles and Firmware are part of SDK. Additionally, get calls for Logical Interconnect, Uplink Sets, Interconnects and Server Hardware are included .
 
-2.Listening on SCMB messages and metrics Data:
+##### 2.Listening on SCMB messages and metrics Data:
 
 SDK has APIs to listen on SCMB (State Change Message Bus) and MSMB (Metric Service Message Bus) messages and notify the consumers.
 
-3.Sample programs:
+##### 3.Sample programs:
 
 To get started quickly, this SDK is bundled with sample programs under maven "samples" project. Users can leverage a majority of the code in sample programs to start using the SDK. The SDK includes sample programs for resources like Network, Network Set, Logical Interconnect Group, Enclosure Group, Enclosure, Storage System, Storage Pool, Storage Volume Template, Storage Volumes, Server Profiles, firmware, SCMB and MSMB modules.
 
-Release Name:
+##### Release Name:
 
 SDK is packaged as maven project "oneview-sdk-java-lib" and delivered. The maven "samples" project contains SDK samples.
 
 ## 2. Getting Started
-Software Requirement:
+##### Software Requirement:
 
 Jdk 1.7 to compile and run SDK APIs Openssl and maven
 
-Steps to generate keystore and truststore:
+##### Steps to generate keystore and truststore:
 <pre>
 1. Fetch CA certificate of server
     openssl s_client -host <<IP_Address>> -port <<PortNumber>>
@@ -105,14 +105,14 @@ Steps to generate keystore and truststore:
     Example: keytool -importkeystore –destkeystore KeyStore – srckeystore myclient.p12 -srcstoretype 
 </pre>
 
-How to create SDK library:
+##### How to create SDK library:
 <pre>
 1. download the git projects to your local development environment
 2. run "mvn clean install" from top level pom.xml directory
 3. Above step creates SDK library as a jar file
 </pre>
 
-How to run samples:
+##### How to run samples:
 <pre>
 1. setup "samples" project as maven project. This is sub project. It has dependency has "oneview-sdk-java-lib" project.
 2. Create truststore and keystore as mentioned above. These are currently placed in src/main/resource. But user is free to change the location
@@ -128,12 +128,12 @@ The "NetworkClient.java" is an interface which exposes list of java API's for ac
 The API aids in fetching the Network details for the specified Network resourceId.
 <pre>
 public Network getNetwork(final RestParams params, final String resourceId);
-</pre>                                                
+                                                
 where, 
 params - is RestParams object containing the connection details
 resourceId  - is the resourceId for Network as seen in HP OneView
 returns  - networkDto which is a object containing the Network details
-
+</pre>
 #### 2.1.2 getAllNetwork
 #### 2.1.3 createNetwork
 #### 2.1.4 updateNetwork
@@ -177,8 +177,9 @@ User can get the Network DTO by using resourceId or name.
 ##### 5.2.1.1 getNetworkById
 <pre>
 networkDto = networkClient.getNetwork(params, resourceId);
-</pre>
+
 where resourceId is Network resource id
+</pre>
 ##### 5.2.1.2 getNetworkByName
 <pre>
 networkDto = networkClient.getNetworkByName(params, resourceName);
