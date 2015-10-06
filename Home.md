@@ -257,8 +257,64 @@ aSync - is the flag input to process request asynchronously or synchronously
 returns - taskResource, which returns the task status for the process
 </pre>
 
-### 3.3 TODO
-#### 3.3.1 TODO     
+### 3.3 Enclosure
+#### 3.3.1 getEnclosure
+The API aids in fetching the enclosure details for the specified enclosure resourceId.
+
+<pre>
+public Enclosures getEnclosure(final RestParams params, final String resourceId);
+
+where,
+params - is RestParams object containing the connection details
+resourceId - is the resourceId for Enclosure as seen in HP OneView
+
+returns - enclosuresDto, which is an object containing the enclosure details 
+</pre>
+#### 3.3.2 getAllEnclosures
+The API aids in fetching the Enclosure details for all Enclosure registered under current HP OneView .
+
+<pre>
+public EnclosureCollectionV2 getAllEnclosures(final RestParams params);
+
+where,
+params - is RestParams object containing the connection details
+
+returns - enclosureCollectionDto which is a object containing the collection of enclosure. 
+</pre>
+#### 3.3.3 createEnclosure
+The module aids in creation of enclosure when provided with the enclosure details as AddEnclosure object or JsonRequest. It can process the request asynchronously or synchronously based on flag input. 
+
+<pre> 
+public TaskResourceV2 createEnclosure(final RestParams params, final AddEnclosureV2 addEnclosureDto, final boolean aSync, final boolean useJsonRequest); 
+
+where,
+params - is RestParams object containing the connection details
+addEnclosureDto - the connection details to fetch enclosure
+aSync - is the flag input to process request asynchronously or synchronously
+useJsonRequest - the JsonRequest body is part of AddEnclosure Object which takes in a String containing the new Enclosure details, which is converted to AddEnclosure Object using adaptor and processed
+
+returns - taskResource which returns the task status for the process
+</pre>
+#### 3.3.4 updateEnclosure
+The API takes an Enclosure object or JsonRequest and updates the existing enclosure based on resource Id. It can process the request asynchronously or synchronously based on flag input. 
+
+<pre>
+public TaskResourceV2 updateEnclosure(final RestParams params, final String resourceId, final Enclosures enclosureDto, final boolean aSync, final boolean useJsonRequest); 
+
+where,
+
+returns - 
+</pre>
+#### 3.3.5 deleteEnclosure 
+The API aids in deleting a enclosure for the specified enclosure resourceId. It can process the request asynchronously or synchronously based on flag input. 
+
+<pre>  
+public TaskResourceV2 deleteEnclosure(final RestParams params, final String resourceId, final boolean aSync);
+
+where,
+
+returns -   
+</pre>
 ### 3.4 TODO
 #### 3.4.1 TODO             
 ## 4. Listening on messages
