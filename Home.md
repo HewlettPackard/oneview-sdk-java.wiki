@@ -125,7 +125,7 @@ Jdk 1.7 to compile and run SDK APIs Openssl and maven.
 ## 3. SDK API Reference
 ###  3.1 Network
 The "Network.java" is a data transfer object (DTO) that contains the information used to represent a vlan in the system. It is passed to the add/update network REST api, and the add/update network through java client api.
-The "NetworkClient.java" is an interface which exposes list of java API's for accessing Network REST Resource. The following list are the APIs for the user.
+The "NetworkClient.java" is an interface which exposes the list of java APIs for accessing Network REST Resource. The following is a list of APIs for the user.
 
 #### 3.1.1 getNetwork
 The API aids in fetching the network details for the specified network resourceId.
@@ -135,12 +135,39 @@ public Network getNetwork(final RestParams params, final String resourceId);
 where, 
 params - is RestParams object containing the connection details
 resourceId  - is the resourceId for Network as seen in HP OneView
-returns  - networkDto which is a object containing the Network details
+
+returns  - networkDto which is an object containing the Network details
 </pre>
 #### 3.1.2 getAllNetwork
+The API aids in fetching the Network details for all the Networks found under the current HP OneView. 
+<pre>
+public NetworkCollection getAllNetworks(final RestParams params);
+
+where,
+params - is RestParams object containing the connection details
+
+returns - networkCollectionDto, which is an object containing the collection of Network details
+</pre>
 #### 3.1.3 createNetwork
+The API takes a Network object or JsonRequest and updates the existing Network based on resource Id. It can process the request asynchronously or synchronously based on flag input. 
+
+<pre>
+public TaskResourceV2 createNetwork(final RestParams params, final Network networkDto, final boolean aSync, final boolean useJsonRequest); 
+
+where,
+params - is RestParams object containing the connection details
+resourceId  - is the resourceId for Network as seen in HP OneView
+networkDto - is an object containing the Network details used to update a Network
+aSync - is the flag input to process request asynchronously or synchronously
+useJsonRequest - JsonRequest body is part of Network Object which takes in a String containing the update to be made, which is converted to Network Object using an adaptor and processed 
+
+returns - taskResource, which provides the task status for the process
+</pre>
 #### 3.1.4 updateNetwork
+
+
 #### 3.1.5 deleteNetwork
+The A aids in deleting a Network for the specified Network resourceId. It can process the request asynchronously or synchronously based on flag input. 
 ### 3.2 ServerProfile
 #### 3.2.1 getServerProfile
 #### 3.2.2 getAllServerProfile
