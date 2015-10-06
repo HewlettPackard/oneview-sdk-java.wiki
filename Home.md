@@ -136,7 +136,7 @@ where,
 params - is RestParams object containing the connection details
 resourceId  - is the resourceId for Network as seen in HP OneView
 
-returns  - networkDto which is an object containing the Network details
+returns  - networkDto, which is an object containing the Network details
 </pre>
 #### 3.1.2 getAllNetwork
 The API aids in fetching the Network details for all the Networks found under the current HP OneView. 
@@ -193,10 +193,70 @@ returns - taskResource, which returns the task status for the process
 </pre>
 ### 3.2 ServerProfile
 #### 3.2.1 getServerProfile
+The API aids in fetching the ServerProfile details for the specified ServerProfile resourceId. 
+
+<pre>
+public ServerProfile getServerProfile(final RestParams params, final String resourceId);
+
+where,
+params - is RestParams object containing the connection details
+
+returns - serverProfileDto, which is an object containing the ServerProfile details
+</pre>
 #### 3.2.2 getAllServerProfile
+The API aids in fetching the ServerProfileCollection details for all the ServerProfileCollection found under the current HP OneView. 
+
+<pre>
+public ServerProfileCollection getAllServerProfile(final RestParams params);
+
+where,
+params - is RestParams object containing the connection details
+
+returns - serverProfileCollectionDto, which is a object containing a collection of ServerProfile details
+</pre>
 #### 3.2.3 createServerProfile
+The API aids in creation of ServerProfile when provided with the ServerProfile details such as ServerProfile object or JsonRequest. It can process the request asynchronously or synchronously based on flag input. 
+
+<pre>
+public TaskResourceV2 createServerProfile(final RestParams params, final ServerProfile serverProfileDto, final boolean aSync, final boolean useJsonRequest);
+
+where,
+params - is RestParams object containing the connection details
+serverProfileDto -  is an object containing the ServerProfile details, used to create a ServerProfile
+aSync - is the flag input to process request asynchronously or synchronously
+useJsonRequest - the JsonRequest body is part of ServerProfile Object which takes in a String containing the new ServerProfile details which is converted to ServerProfile Object using adaptor and processed
+
+returns - taskResource, which returns the task status for the process
+</pre>
 #### 3.2.4 updateServerProfile
+The API takes in an ServerProfile object or JsonRequest and updates the existing ServerProfile based on resource Id. It can process the request asynchronously or synchronously based on flag input. 
+
+<pre>
+public TaskResourceV2 updateServerProfile(final RestParams params, final String resourceId, final ServerProfile serverProfileDto, final boolean aSync, final boolean useJsonRequest);
+
+where,
+params - is RestParams object containing the connection details
+resourceId - is the resourceId for ServerProfile as seen in HP OneView
+serverProfileDto -  is an object containing the ServerProfile details, used to create a ServerProfile
+aSync - is the flag input to process request asynchronously or synchronously
+useJsonRequest - the JsonRequest body is part of ServerProfile Object which takes in a String containing the update to be made, which is converted to ServerProfile Object using adaptor and processed
+
+returns - taskResource, which returns the task status for the process
+</pre>
 #### 3.2.5 deleteServerProfile
+The API aids in deleting a ServerProfile for the specified ServerProfile resourceId. It can process the request asynchronously or synchronously based on flag input. 
+
+<pre>
+public TaskResourceV2 deleteServerProfile(final RestParams params, final String resourceId, final boolean aSync);
+
+where,
+params - is RestParams object containing the connection details
+resourceId - is the resourceId for ServerProfile as seen in HP OneView
+aSync - is the flag input to process request asynchronously or synchronously
+
+returns - taskResource, which returns the task status for the process
+</pre>
+
 ### 3.3 TODO
 #### 3.3.1 TODO     
 ### 3.4 TODO
