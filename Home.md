@@ -149,10 +149,24 @@ params - is RestParams object containing the connection details
 returns - networkCollectionDto, which is an object containing the collection of Network details
 </pre>
 #### 3.1.3 createNetwork
-The API takes a Network object or JsonRequest and updates the existing Network based on resource Id. It can process the request asynchronously or synchronously based on flag input. 
+The API aids in creation of Network when provided with the Network details as Network object or JsonRequest. It can process the request asynchronously or synchronously based on flag input. 
 
 <pre>
 public TaskResourceV2 createNetwork(final RestParams params, final Network networkDto, final boolean aSync, final boolean useJsonRequest); 
+
+where,
+params - is RestParams object containing the connection details
+networkDto - is an object containing the Network details used to create a Network
+aSync - is the flag input to process request asynchronously or synchronously
+useJsonRequest - JsonRequest body is part of Network Object which takes in a String containing the update to be made, which is converted to Network Object using an adaptor and processed 
+
+returns - taskResource, which returns the task status for the process
+</pre>
+#### 3.1.4 updateNetwork
+The API takes an Network object or JsonRequest and updates the existing Network based on resource Id. It can process the request asynchronously or synchronously based on flag input. 
+
+<pre>
+public TaskResourceV2 updateNetwork(final RestParams params, final String resourceId, final Network networkDto, final boolean aSync, final boolean useJsonRequest); 
 
 where,
 params - is RestParams object containing the connection details
@@ -161,13 +175,22 @@ networkDto - is an object containing the Network details used to update a Networ
 aSync - is the flag input to process request asynchronously or synchronously
 useJsonRequest - JsonRequest body is part of Network Object which takes in a String containing the update to be made, which is converted to Network Object using an adaptor and processed 
 
-returns - taskResource, which provides the task status for the process
+returns - taskResource, which returns the task status for the process
 </pre>
-#### 3.1.4 updateNetwork
-
 
 #### 3.1.5 deleteNetwork
-The A aids in deleting a Network for the specified Network resourceId. It can process the request asynchronously or synchronously based on flag input. 
+The API aids in deleting a Network for the specified Network resourceId. It can process the request asynchronously or synchronously based on flag input. 
+
+<pre> 
+public TaskResourceV2 deleteNetwork(final RestParams params, final String resourceId, final boolean aSync); 
+
+where,
+params - is RestParams object containing the connection details
+resourceId  - is the resourceId for Network as seen in HP OneView
+aSync - is the flag input to process request asynchronously or synchronously
+
+returns - taskResource, which returns the task status for the process
+</pre>
 ### 3.2 ServerProfile
 #### 3.2.1 getServerProfile
 #### 3.2.2 getAllServerProfile
