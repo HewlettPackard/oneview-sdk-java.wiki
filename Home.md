@@ -2,55 +2,55 @@
 
 * 1. Overview
 * 2. Getting Started
-* 2. SDK API Reference
-    * 2.1 Network
-        * 2.1.1 getNetwork
-        * 2.1.2 getAllNetworks
-        * 2.1.3 createNetwork
-        * 2.1.4 updateNetwork
-        * 2.1.5 deleteNetwork
-    * 2.2 ServerProfile
-        * 2.2.1 getServerProfile
-        * 2.2.2 getAllServerProfile
-        * 2.2.3 createServerProfile
-        * 2.2.4 updateServerProfile
-        * 2.2.5 deleteServerProfile
-    * 2.3 Enclosure
-        * 2.3.1 getEnclosure   
-        * 2.3.2 getAllEnclosures
-        * 2.3.3 createEnclosure
-        * 2.3.4 updateEnclosure
-        * 2.3.5 deleteEnclosure
-    * 2.4 TODO
-        * 2.4.1 TODO
+* 3. SDK API Reference
+    * 3.1 Network
+        * 3.1.1 getNetwork
+        * 3.1.2 getAllNetworks
+        * 3.1.3 createNetwork
+        * 3.1.4 updateNetwork
+        * 3.1.5 deleteNetwork
+    * 3.2 ServerProfile
+        * 3.2.1 getServerProfile
+        * 3.2.2 getAllServerProfile
+        * 3.2.3 createServerProfile
+        * 3.2.4 updateServerProfile
+        * 3.2.5 deleteServerProfile
+    * 3.3 Enclosure
+        * 3.3.1 getEnclosure   
+        * 3.3.2 getAllEnclosures
+        * 3.3.3 createEnclosure
+        * 3.3.4 updateEnclosure
+        * 3.3.5 deleteEnclosure
+    * 3.4 TODO
+        * 3.4.1 TODO
         * ...             
         * ...                                
         * ....                            
-* 3. Listening on messages
-    * 3.1 State change message bus (SCMB)
-        * 3.1.1 TODO
-    * 3.2 Metrics Streaming message bus (MSMB)
-        * 3.2.1 TODO
-* 4. Exceptions and Logging
-    * 4.1 Exceptions
+* 4. Listening on messages
+    * 4.1 State change message bus (SCMB)
         * 4.1.1 TODO
-    * 4.2 Logging
-        * 4.2.1 TODO     
-* 5. Samples
-    * 5.1 Common APIs and Objects
-        * 5.1.1 RestParams
-        * 5.1.2 TODO
-    * 5.2 Network
-        * 5.2.1 getNetwork
-        * 5.2.1.1 getNetworkById
-        * 5.2.1.2 getNetworkByName
-        * 5.2.2 getAllNetwork
-        * 5.2.3 createNetwork
-        * 5.2.4 updateNetwork
-        * 5.2.5 deleteNetwork
-    * 5.3 ServerProfile
-        * 5.3.1
-        * 5.3.2
+    * 4.2 Metrics Streaming message bus (MSMB)
+        * 4.2.1 TODO
+* 5. Exceptions and Logging
+    * 5.1 Exceptions
+        * 5.1.1 TODO
+    * 5.2 Logging
+        * 5.2.1 TODO     
+* 6. Samples
+    * 6.1 Common APIs and Objects
+        * 6.1.1 RestParams
+        * 6.1.2 TODO
+    * 6.2 Network
+        * 6.2.1 getNetwork
+        * 6.2.1.1 getNetworkById
+        * 6.2.1.2 getNetworkByName
+        * 6.2.2 getAllNetwork
+        * 6.2.3 createNetwork
+        * 6.2.4 updateNetwork
+        * 6.2.5 deleteNetwork
+    * 6.3 ServerProfile
+        * 6.3.1
+        * 6.3.2
 
 ## 1. Overview
 HP OneView is a fresh approach to converged infrastructure management, inspired by the way you expect to work, with a single integrated view of your IT infrastructure.
@@ -122,11 +122,12 @@ Jdk 1.7 to compile and run SDK APIs Openssl and maven.
 4. Run any of the sample programs.
 </pre>
 
-###  2.1 Network
+## 3. SDK API Reference
+###  3.1 Network
 The "Network.java" is a data transfer object (DTO) that contains the information used to represent a vlan in the system. It is passed to the add/update network REST api, and the add/update network through java client api.
 The "NetworkClient.java" is an interface which exposes list of java API's for accessing Network REST Resource. The following list are the APIs for the user.
 
-#### 2.1.1 getNetwork
+#### 3.1.1 getNetwork
 The API aids in fetching the network details for the specified network resourceId.
 <pre>
 public Network getNetwork(final RestParams params, final String resourceId);
@@ -136,33 +137,33 @@ params - is RestParams object containing the connection details
 resourceId  - is the resourceId for Network as seen in HP OneView
 returns  - networkDto which is a object containing the Network details
 </pre>
-#### 2.1.2 getAllNetwork
-#### 2.1.3 createNetwork
-#### 2.1.4 updateNetwork
-#### 2.1.5 deleteNetwork
-### 2.2 ServerProfile
-#### 2.2.1 getServerProfile
-#### 2.2.2 getAllServerProfile
-#### 2.2.3 createServerProfile
-#### 2.2.4 updateServerProfile
-#### 2.2.5 deleteServerProfile
-### 2.3 TODO
-#### 2.3.1 TODO     
-### 2.4 TODO
-#### 2.4.1 TODO             
-## 3. Listening on messages
-### 3.1 State change message bus (SCMB)
-#### 3.1.1 TODO
-### 3.2 Metrics Streaming message bus (MSMB)
-#### 3.2.1 TODO
-## 4. Exceptions and Logging
-### 4.1 Exceptions
+#### 3.1.2 getAllNetwork
+#### 3.1.3 createNetwork
+#### 3.1.4 updateNetwork
+#### 3.1.5 deleteNetwork
+### 3.2 ServerProfile
+#### 3.2.1 getServerProfile
+#### 3.2.2 getAllServerProfile
+#### 3.2.3 createServerProfile
+#### 3.2.4 updateServerProfile
+#### 3.2.5 deleteServerProfile
+### 3.3 TODO
+#### 3.3.1 TODO     
+### 3.4 TODO
+#### 3.4.1 TODO             
+## 4. Listening on messages
+### 4.1 State change message bus (SCMB)
 #### 4.1.1 TODO
-### 4.2 Logging
-#### 4.2.1 TODO     
-## 5. Samples
-### 5.1 Common APIs and Objects
-#### 5.1.1 RestParams
+### 4.2 Metrics Streaming message bus (MSMB)
+#### 4.2.1 TODO
+## 5. Exceptions and Logging
+### 5.1 Exceptions
+#### 5.1.1 TODO
+### 5.2 Logging
+#### 5.2.1 TODO     
+## 6. Samples
+### 6.1 Common APIs and Objects
+#### 6.1.1 RestParams
 RestParams object holds appliance credential properties. This object needs to be populated before making any SDK API calls.
 Below sample line of code creates and returns the RestParams object.
 <pre>                                                                
@@ -170,25 +171,25 @@ params = HPOneViewCredential.createCredentials();
 </pre>                                                                
 You can see this line of code before invoking any SDK APIs.
 
-#### 5.1.2 TODO
-### 5.2 Network
+#### 6.1.2 TODO
+### 6.2 Network
 NetworkClientSample is a sample program to consume ethernet networks resource of HP OneView.
 It invokes APIs of NetworkClient which is in sdk library to perform GET/PUT/POST/DELETE operations on ethernet networks resource.
-#### 5.2.1 getNetwork
+#### 6.2.1 getNetwork
 User can get the Network DTO by using resourceId or name.
-##### 5.2.1.1 getNetworkById
+##### 6.2.1.1 getNetworkById
 <pre>
 networkDto = networkClient.getNetwork(params, resourceId);
 
 where resourceId is Network resource id
 </pre>
-##### 5.2.1.2 getNetworkByName
+##### 6.2.1.2 getNetworkByName
 <pre>
 networkDto = networkClient.getNetworkByName(params, resourceName);
 </pre>
-#### 5.2.2 getAllNetwork
-#### 5.2.3 createNetwork
-#### 5.2.4 updateNetwork
+#### 6.2.2 getAllNetwork
+#### 6.2.3 createNetwork
+#### 6.2.4 updateNetwork
 Before updating, get the Network resource that you are planning to update by using
 networkDto = networkClient.getNetworkByName(params, resourceName);
 then make some changes to DTO
@@ -204,7 +205,7 @@ Most asynchronous methods return task resource object to user. More details abou
 found the HP OneView online documentation.
 SDK will monitor the task resource to check whether update task is completed or not.
 User then can make GET call to retrieve the updated Network resource.
-#### 5.2.5 deleteNetwork
-### 5.3 ServerProfile
-#### 5.3.1
-#### 5.3.2
+#### 6.2.5 deleteNetwork
+### 6.3 ServerProfile
+#### 6.3.1
+#### 6.3.2
