@@ -28,17 +28,17 @@
         * 3.4.4 updateEnclosureGroup
         * 3.4.5 deleteEnclosureGroup
     * 3.5 [Enclosures](https://github.com/HewlettPackard/oneview-sdk-java/wiki#35-enclosures)
-        * 3.5.1 getEnclosure   
-        * 3.5.2 getAllEnclosures
-        * 3.5.3 createEnclosure
-        * 3.5.4 updateEnclosure
-        * 3.5.5 deleteEnclosure
+        * 3.5.1 [getEnclosure](https://github.com/HewlettPackard/oneview-sdk-java/wiki#351-getenclosure)  
+        * 3.5.2 [getAllEnclosures](https://github.com/HewlettPackard/oneview-sdk-java/wiki#352-getallenclosures)
+        * 3.5.3 [createEnclosure](https://github.com/HewlettPackard/oneview-sdk-java/wiki#353-createenclosure)
+        * 3.5.4 [updateEnclosure](https://github.com/HewlettPackard/oneview-sdk-java/wiki#354-updateenclosure)
+        * 3.5.5 [deleteEnclosure](https://github.com/HewlettPackard/oneview-sdk-java/wiki#355-deleteenclosure)
     * 3.6 [ServerProfile](https://github.com/HewlettPackard/oneview-sdk-java/wiki#36-serverprofile)
-        * 3.6.1 getServerProfile
-        * 3.6.2 getAllServerProfile
-        * 3.6.3 createServerProfile
-        * 3.6.4 updateServerProfile
-        * 3.6.5 deleteServerProfile                       
+        * 3.6.1 [getServerProfile](https://github.com/HewlettPackard/oneview-sdk-java/wiki#361-getserverprofile)
+        * 3.6.2 [getAllServerProfile](https://github.com/HewlettPackard/oneview-sdk-java/wiki#362-getallserverprofile)
+        * 3.6.3 [createServerProfile](https://github.com/HewlettPackard/oneview-sdk-java/wiki#363-createserverprofile)
+        * 3.6.4 [updateServerProfile](https://github.com/HewlettPackard/oneview-sdk-java/wiki#364-updateserverprofile)
+        * 3.6.5 [deleteServerProfile](https://github.com/HewlettPackard/oneview-sdk-java/wiki#365-deleteserverprofile)                     
 * 4. Listening on messages
     * 4.1 State change message bus (SCMB)
         * 4.1.1 TODO
