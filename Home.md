@@ -616,7 +616,7 @@ networkCollectionDto - is list of Network DTO
 </pre>
 
 #### 6.2.3 createNetwork
-
+<pre>
 // OneView credentials
 params = HPOneViewCredential.createCredentials();
  
@@ -633,7 +633,7 @@ where serverProfileDto is ServerProfile DTO
 where params is Connection Object
 and resorceId is server profile resource ID
 return ServerProfile DTO
-
+</pre>
 #### 6.2.4 updateNetwork
 Before updating, get the Network resource that you are planning to update by using
 networkDto = networkClient.getNetworkByName(params, resourceName);
