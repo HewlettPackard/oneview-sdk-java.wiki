@@ -581,6 +581,7 @@ params = HPOneViewCredential.createCredentials();
 You can see this line of code before invoking any SDK APIs.
 
 #### 6.1.2 TODO
+
 ### 6.2 Network
 NetworkClientSample is a sample program to consume ethernet networks resource of HP OneView.
 It invokes APIs of NetworkClient which is in sdk library to perform GET/PUT/POST/DELETE operations on ethernet networks resource.
@@ -590,14 +591,49 @@ User can get the Network DTO by using resourceId or name.
 <pre>
 networkDto = networkClient.getNetwork(params, resourceId);
 
-where resourceId is Network resource id
+where,
+resourceId - is the network resource id
+
+returns - Network DTO
 </pre>
+
 ##### 6.2.1.2 getNetworkByName
 <pre>
 networkDto = networkClient.getNetworkByName(params, resourceName);
+
+where,
+resourceName - is the network name
+
+returns - Network DTO
 </pre>
+
 #### 6.2.2 getAllNetwork
+<pre>
+networkCollectionDto = networkClient.getAllNetworks(params);
+
+where,
+networkCollectionDto - is list of Network DTO
+</pre>
+
 #### 6.2.3 createNetwork
+
+// OneView credentials
+params = HPOneViewCredential.createCredentials();
+ 
+// create network request body
+final Network networkDto = buildNetworkDto();
+
+then make sdk service call to get resource aSync parameter indicates sync vs async useJsonRequest parameter indicates whether json input request present or not
+
+taskResourceV2 = networkClient.createNetwork(params, networkDto, false, false);
+
+where taskResourceV2 is TaskResource object. Most of the POST, PUT and DEL API return TASKResource to user.
+
+where serverProfileDto is ServerProfile DTO
+where params is Connection Object
+and resorceId is server profile resource ID
+return ServerProfile DTO
+
 #### 6.2.4 updateNetwork
 Before updating, get the Network resource that you are planning to update by using
 networkDto = networkClient.getNetworkByName(params, resourceName);
@@ -614,7 +650,12 @@ Most asynchronous methods return task resource object to user. More details abou
 found the HP OneView online documentation.
 SDK will monitor the task resource to check whether update task is completed or not.
 User then can make GET call to retrieve the updated Network resource.
+
 #### 6.2.5 deleteNetwork
+<pre>
+taskResourceV2 = networkClient.deleteNetwork(params, resourceId, false);
+</pre>
+
 ### 6.3 ServerProfile
-#### 6.3.1
-#### 6.3.2
+#### 6.3.1 TODO
+#### 6.3.2 TODO
