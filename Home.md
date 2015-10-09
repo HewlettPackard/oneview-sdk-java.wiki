@@ -9,24 +9,24 @@
         * 3.1.3 [createNetwork](https://github.com/HewlettPackard/oneview-sdk-java/wiki#313-createnetwork)
         * 3.1.4 [updateNetwork](https://github.com/HewlettPackard/oneview-sdk-java/wiki#314-updatenetwork)
         * 3.1.5 [deleteNetwork](https://github.com/HewlettPackard/oneview-sdk-java/wiki#315-deletenetwork)
-    * 3.2 [NetworkSets](https://github.com/HewlettPackard/oneview-sdk-java/wiki#32-networksets)
-        * 3.2.1 getNetworkSets
-        * 3.2.2 getAllNetworkSets
-        * 3.2.3 createNetworkSets
-        * 3.2.4 updateNetworkSets
-        * 3.2.5 deleteNetworkSets
+    * 3.2 [NetworkSet](https://github.com/HewlettPackard/oneview-sdk-java/wiki#32-networkset)
+        * 3.2.1 [getNetworkSets](https://github.com/HewlettPackard/oneview-sdk-java/wiki#321-getnetworksets)
+        * 3.2.2 [getAllNetworkSets](https://github.com/HewlettPackard/oneview-sdk-java/wiki#322-getallnetworksets)
+        * 3.2.3 [createNetworkSet](https://github.com/HewlettPackard/oneview-sdk-java/wiki#323-createnetworkset)
+        * 3.2.4 [updateNetworkSet](https://github.com/HewlettPackard/oneview-sdk-java/wiki#324-updatenetworkset)
+        * 3.2.5 [deleteNetworkSet](https://github.com/HewlettPackard/oneview-sdk-java/wiki#325-deletenetworkset)
     * 3.3 [LogicalInterconnectGroup](https://github.com/HewlettPackard/oneview-sdk-java/wiki#33-logicalinterconnectgroup)
-        * 3.3.1 getLogicalInterconnectGroup   
-        * 3.3.2 getAllLogicalInterconnectGroup
-        * 3.3.3 createLogicalInterconnectGroup
-        * 3.3.4 updateLogicalInterconnectGroup
-        * 3.3.5 deleteLogicalInterconnectGroup
+        * 3.3.1 [getLogicalInterconnectGroup](https://github.com/HewlettPackard/oneview-sdk-java/wiki#331-getlogicalinterconnectgroup)  
+        * 3.3.2 [getAllLogicalInterconnectGroup](https://github.com/HewlettPackard/oneview-sdk-java/wiki#332-getalllogicalinterconnectgroup)
+        * 3.3.3 [createLogicalInterconnectGroup](https://github.com/HewlettPackard/oneview-sdk-java/wiki#333-createlogicalinterconnectgroup)
+        * 3.3.4 [updateLogicalInterconnectGroup](https://github.com/HewlettPackard/oneview-sdk-java/wiki#334-updatelogicalinterconnectgroup)
+        * 3.3.5 [deleteLogicalInterconnectGroup](https://github.com/HewlettPackard/oneview-sdk-java/wiki#335-deletelogicalinterconnectgroup)
     * 3.4 [EnclosureGroup](https://github.com/HewlettPackard/oneview-sdk-java/wiki#34-enclosuregroup)
-        * 3.4.1 getEnclosureGroup   
-        * 3.4.2 getAllEnclosuresGroup
-        * 3.4.3 createEnclosureGroup
-        * 3.4.4 updateEnclosureGroup
-        * 3.4.5 deleteEnclosureGroup
+        * 3.4.1 [getEnclosureGroup](https://github.com/HewlettPackard/oneview-sdk-java/wiki#341-getenclosuregroup)  
+        * 3.4.2 [getAllEnclosuresGroup](https://github.com/HewlettPackard/oneview-sdk-java/wiki#342-getallenclosuregroups)
+        * 3.4.3 [createEnclosureGroup](https://github.com/HewlettPackard/oneview-sdk-java/wiki#343-createenclosuregroup)
+        * 3.4.4 [updateEnclosureGroup](https://github.com/HewlettPackard/oneview-sdk-java/wiki#344-updateenclosuregroup)
+        * 3.4.5 [deleteEnclosureGroup](https://github.com/HewlettPackard/oneview-sdk-java/wiki#345-deleteenclosuregroup)
     * 3.5 [Enclosure](https://github.com/HewlettPackard/oneview-sdk-java/wiki#35-enclosure)
         * 3.5.1 [getEnclosure](https://github.com/HewlettPackard/oneview-sdk-java/wiki#351-getenclosure)  
         * 3.5.2 [getAllEnclosures](https://github.com/HewlettPackard/oneview-sdk-java/wiki#352-getallenclosures)
@@ -206,8 +206,8 @@ aSync - is the flag input to process request asynchronously or synchronously
 returns - taskResource, which returns the task status for the process
 </pre>
 
-### 3.2 NetworkSets
-"NetworkSets.java" is a data transfer object (DTO) that contains the information used to represent a collection of network that represents a network set in the system. It is passed in to the add/update networkSet REST api, and the add/update networkSet through the java client api. 
+### 3.2 NetworkSet
+"NetworkSet.java" is a data transfer object (DTO) that contains the information used to represent a collection of network that represents a network set in the system. It is passed in to the add/update networkSet REST api, and the add/update networkSet through the java client api. 
 
 
 #### 3.2.1 getNetworkSets
