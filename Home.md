@@ -205,74 +205,12 @@ aSync - is the flag input to process request asynchronously or synchronously
 
 returns - taskResource, which returns the task status for the process
 </pre>
-### 3.2 ServerProfile
-#### 3.2.1 getServerProfile
-The API aids in fetching the ServerProfile details for the specified ServerProfile resourceId. 
 
-<pre>
-public ServerProfile getServerProfile(final RestParams params, final String resourceId);
+### 3.2 NetworkSet
+"NetworkSet.java" is a data transfer object (DTO) that contains the information used to represent a collection of network that represents a network set in the system. It is passed in to the add/update networkSet REST api, and the add/update networkSet through the java client api. 
 
-where,
-params - is RestParams object containing the connection details
 
-returns - serverProfileDto, which is an object containing the ServerProfile details
-</pre>
-#### 3.2.2 getAllServerProfile
-The API aids in fetching the ServerProfileCollection details for all the ServerProfileCollection found under the current HP OneView. 
-
-<pre>
-public ServerProfileCollection getAllServerProfile(final RestParams params);
-
-where,
-params - is RestParams object containing the connection details
-
-returns - serverProfileCollectionDto, which is a object containing a collection of ServerProfile details
-</pre>
-#### 3.2.3 createServerProfile
-The API aids in creation of ServerProfile when provided with the ServerProfile details such as ServerProfile object or JsonRequest. It can process the request asynchronously or synchronously based on flag input. 
-
-<pre>
-public TaskResourceV2 createServerProfile(final RestParams params, final ServerProfile serverProfileDto, final boolean aSync, final boolean useJsonRequest);
-
-where,
-params - is RestParams object containing the connection details
-serverProfileDto -  is an object containing the ServerProfile details, used to create a ServerProfile
-aSync - is the flag input to process request asynchronously or synchronously
-useJsonRequest - the JsonRequest body is part of ServerProfile Object which takes in a String containing the new ServerProfile details which is converted to ServerProfile Object using adaptor and processed
-
-returns - taskResource, which returns the task status for the process
-</pre>
-#### 3.2.4 updateServerProfile
-The API takes in an ServerProfile object or JsonRequest and updates the existing ServerProfile based on resource Id. It can process the request asynchronously or synchronously based on flag input. 
-
-<pre>
-public TaskResourceV2 updateServerProfile(final RestParams params, final String resourceId, final ServerProfile serverProfileDto, final boolean aSync, final boolean useJsonRequest);
-
-where,
-params - is RestParams object containing the connection details
-resourceId - is the resourceId for ServerProfile as seen in HP OneView
-serverProfileDto -  is an object containing the ServerProfile details, used to create a ServerProfile
-aSync - is the flag input to process request asynchronously or synchronously
-useJsonRequest - the JsonRequest body is part of ServerProfile Object which takes in a String containing the update to be made, which is converted to ServerProfile Object using adaptor and processed
-
-returns - taskResource, which returns the task status for the process
-</pre>
-#### 3.2.5 deleteServerProfile
-The API aids in deleting a ServerProfile for the specified ServerProfile resourceId. It can process the request asynchronously or synchronously based on flag input. 
-
-<pre>
-public TaskResourceV2 deleteServerProfile(final RestParams params, final String resourceId, final boolean aSync);
-
-where,
-params - is RestParams object containing the connection details
-resourceId - is the resourceId for ServerProfile as seen in HP OneView
-aSync - is the flag input to process request asynchronously or synchronously
-
-returns - taskResource, which returns the task status for the process
-</pre>
-
-### 3.3 Enclosure
-#### 3.3.1 getEnclosure
+#### 3.2.1 get
 The API aids in fetching the enclosure details for the specified enclosure resourceId.
 
 <pre>
@@ -284,7 +222,7 @@ resourceId - is the resourceId for Enclosure as seen in HP OneView
 
 returns - enclosuresDto, which is an object containing the enclosure details 
 </pre>
-#### 3.3.2 getAllEnclosures
+#### 3.2.2 getAll
 The API aids in fetching the Enclosure details for all Enclosure registered under current HP OneView .
 
 <pre>
@@ -295,7 +233,7 @@ params - is RestParams object containing the connection details
 
 returns - enclosureCollectionDto, which is a object containing the collection of enclosure. 
 </pre>
-#### 3.3.3 createEnclosure
+#### 3.2.3 create
 The module aids in creation of enclosure when provided with the enclosure details as AddEnclosure object or JsonRequest. It can process the request asynchronously or synchronously based on flag input. 
 
 <pre> 
@@ -309,7 +247,7 @@ useJsonRequest - the JsonRequest body is part of AddEnclosure Object which takes
 
 returns - taskResource, which returns the task status for the process
 </pre>
-#### 3.3.4 updateEnclosure
+#### 3.2.4 update
 The API takes an Enclosure object or JsonRequest and updates the existing enclosure based on resource Id. It can process the request asynchronously or synchronously based on flag input. 
 
 <pre>
@@ -324,7 +262,7 @@ useJsonRequest - the JsonRequest body is part of Enclosure object which takes in
 
 returns - taskResource, which returns the task status for the process
 </pre>
-#### 3.3.5 deleteEnclosure 
+#### 3.2.5 delete 
 The API aids in deleting a enclosure for the specified enclosure resourceId. It can process the request asynchronously or synchronously based on flag input. 
 
 <pre>  
@@ -337,8 +275,249 @@ aSync - is the flag input to process request asynchronously or synchronously
 
 returns - taskResource, which returns the task status for the process
 </pre>
-### 3.4 TODO
-#### 3.4.1 TODO             
+### 3.3 LogicalInterconnectGroup
+"LogicalInterconnectGroups.java" is a data transfer object (DTO) that contains the information used to represent LogicalInterconnectGroups in the system. The LogicalInterconnectGroups DTO is a generic specification of a group of uplink set. The uplink set is used to channel the data (both vlan and fiber channel network) and the type of interconnect that is used in virtual connect. It is passed to the add/update logicalInterconnectGroups REST api, and the add/update logicalInterconnectGroups through java client api.
+
+#### 3.3.1 get
+The API aids in fetching the enclosure details for the specified enclosure resourceId.
+
+<pre>
+
+</pre>
+#### 3.3.2 getAll
+The API aids in fetching the Enclosure details for all Enclosure registered under current HP OneView .
+
+<pre>
+
+</pre>
+#### 3.3.3 create
+The module aids in creation of enclosure when provided with the enclosure details as AddEnclosure object or JsonRequest. It can process the request asynchronously or synchronously based on flag input. 
+
+<pre> 
+public TaskResourceV2 createEnclosure(final RestParams params, final AddEnclosureV2 addEnclosureDto, final boolean aSync, final boolean useJsonRequest); 
+
+where,
+
+</pre>
+#### 3.3.4 update
+The API takes an Enclosure object or JsonRequest and updates the existing enclosure based on resource Id. It can process the request asynchronously or synchronously based on flag input. 
+
+<pre>
+
+</pre>
+#### 3.3.5 delete
+The API aids in deleting a enclosure for the specified enclosure resourceId. It can process the request asynchronously or synchronously based on flag input. 
+
+<pre>  
+
+</pre>
+
+### 3.4 EnclosureGroup
+"EnclosureGroups.java" is a data transfer object (DTO) that contains the information used to represent a enclosure group in the system. It is used to pass details about the LIG that the enclosure group uses while adding an enclosure. It is passed to the add/update enclosureGroup REST api, and the add/update enclosureGroup through java client api.
+
+#### 3.4.1 getEnclosureGroup
+The API aids in fetching the enclosure details for the specified enclosure resourceId.
+
+<pre>
+public Enclosures getEnclosure(final RestParams params, final String resourceId);
+
+where,
+params - is RestParams object containing the connection details
+resourceId - is the resourceId for Enclosure as seen in HP OneView
+
+returns - enclosuresDto, which is an object containing the enclosure details 
+</pre>
+#### 3.4.2 getAllEnclosureGroups
+The API aids in fetching the Enclosure details for all Enclosure registered under current HP OneView .
+
+<pre>
+public EnclosureCollectionV2 getAllEnclosures(final RestParams params);
+
+where,
+params - is RestParams object containing the connection details
+
+returns - enclosureCollectionDto, which is a object containing the collection of enclosure. 
+</pre>
+#### 3.4.3 createEnclosureGroup
+The module aids in creation of enclosure when provided with the enclosure details as AddEnclosure object or JsonRequest. It can process the request asynchronously or synchronously based on flag input. 
+
+<pre> 
+public TaskResourceV2 createEnclosure(final RestParams params, final AddEnclosureV2 addEnclosureDto, final boolean aSync, final boolean useJsonRequest); 
+
+where,
+params - is RestParams object containing the connection details
+addEnclosureDto - the connection details to fetch enclosure
+aSync - is the flag input to process request asynchronously or synchronously
+useJsonRequest - the JsonRequest body is part of AddEnclosure Object which takes in a String containing the new Enclosure details, which is converted to AddEnclosure Object using adaptor and processed
+
+returns - taskResource, which returns the task status for the process
+</pre>
+#### 3.4.4 updateEnclosureGroup
+The API takes an Enclosure object or JsonRequest and updates the existing enclosure based on resource Id. It can process the request asynchronously or synchronously based on flag input. 
+
+<pre>
+public TaskResourceV2 updateEnclosure(final RestParams params, final String resourceId, final Enclosures enclosureDto, final boolean aSync, final boolean useJsonRequest); 
+
+where,
+params - is RestParams object containing the connection details
+resourceId - is the resourceId for enclosure as seen in HP OneView
+enclosureDto - is an object that contains the update to be made to existing Enclosure pointed to by the above mentioned resourceId 
+aSync - is the flag input to process request asynchronously or synchronously
+useJsonRequest - the JsonRequest body is part of Enclosure object which takes in a String containing the update to be made, which is converted to Enclosure object using adaptor and processed
+
+returns - taskResource, which returns the task status for the process
+</pre>
+#### 3.4.5 deleteEnclosureGroup 
+The API aids in deleting a enclosure for the specified enclosure resourceId. It can process the request asynchronously or synchronously based on flag input. 
+
+<pre>  
+public TaskResourceV2 deleteEnclosure(final RestParams params, final String resourceId, final boolean aSync);
+
+where,
+params - is RestParams object containing the connection details
+resourceId - is the resourceId for enclosure as seen in HP OneView
+aSync - is the flag input to process request asynchronously or synchronously
+
+returns - taskResource, which returns the task status for the process
+</pre>
+
+### 3.5 Enclosures
+"Enclosures.java" is a data transfer object (DTO) that contains the information used to represent an enclosure in the system. It is passed in to the add/update enclosure REST api, and the add/update enclosure through java client api. 
+
+#### 3.5.1 getEnclosure
+The API aids in fetching the enclosure details for the specified enclosure resourceId.
+
+<pre>
+public Enclosures getEnclosure(final RestParams params, final String resourceId);
+
+where,
+params - is RestParams object containing the connection details
+resourceId - is the resourceId for Enclosure as seen in HP OneView
+
+returns - enclosuresDto, which is an object containing the enclosure details 
+</pre>
+#### 3.5.2 getAllEnclosures
+The API aids in fetching the Enclosure details for all Enclosure registered under current HP OneView .
+
+<pre>
+public EnclosureCollectionV2 getAllEnclosures(final RestParams params);
+
+where,
+params - is RestParams object containing the connection details
+
+returns - enclosureCollectionDto, which is a object containing the collection of enclosure. 
+</pre>
+#### 3.5.3 createEnclosure
+The module aids in creation of enclosure when provided with the enclosure details as AddEnclosure object or JsonRequest. It can process the request asynchronously or synchronously based on flag input. 
+
+<pre> 
+public TaskResourceV2 createEnclosure(final RestParams params, final AddEnclosureV2 addEnclosureDto, final boolean aSync, final boolean useJsonRequest); 
+
+where,
+params - is RestParams object containing the connection details
+addEnclosureDto - the connection details to fetch enclosure
+aSync - is the flag input to process request asynchronously or synchronously
+useJsonRequest - the JsonRequest body is part of AddEnclosure Object which takes in a String containing the new Enclosure details, which is converted to AddEnclosure Object using adaptor and processed
+
+returns - taskResource, which returns the task status for the process
+</pre>
+#### 3.5.4 updateEnclosure
+The API takes an Enclosure object or JsonRequest and updates the existing enclosure based on resource Id. It can process the request asynchronously or synchronously based on flag input. 
+
+<pre>
+public TaskResourceV2 updateEnclosure(final RestParams params, final String resourceId, final Enclosures enclosureDto, final boolean aSync, final boolean useJsonRequest); 
+
+where,
+params - is RestParams object containing the connection details
+resourceId - is the resourceId for enclosure as seen in HP OneView
+enclosureDto - is an object that contains the update to be made to existing Enclosure pointed to by the above mentioned resourceId 
+aSync - is the flag input to process request asynchronously or synchronously
+useJsonRequest - the JsonRequest body is part of Enclosure object which takes in a String containing the update to be made, which is converted to Enclosure object using adaptor and processed
+
+returns - taskResource, which returns the task status for the process
+</pre>
+#### 3.5.5 deleteEnclosure 
+The API aids in deleting a enclosure for the specified enclosure resourceId. It can process the request asynchronously or synchronously based on flag input. 
+
+<pre>  
+public TaskResourceV2 deleteEnclosure(final RestParams params, final String resourceId, final boolean aSync);
+
+where,
+params - is RestParams object containing the connection details
+resourceId - is the resourceId for enclosure as seen in HP OneView
+aSync - is the flag input to process request asynchronously or synchronously
+
+returns - taskResource, which returns the task status for the process
+</pre>
+
+### 3.6 ServerProfile
+"ServerProfile.java" is a data transfer object (DTO) that contains the information used to represent a server profile in the system. The server profile DTO specifies the connections, the bios setting, the storage details, and firmware details to the server hardware. It is also used in creation of templates which are to be applied to servers. It is passed in to the add/update server profile REST api, and the add/update server profile through java client api. 
+
+#### 3.6.1 getServerProfile
+The API aids in fetching the ServerProfile details for the specified ServerProfile resourceId. 
+
+<pre>
+public ServerProfile getServerProfile(final RestParams params, final String resourceId);
+
+where,
+params - is RestParams object containing the connection details
+
+returns - serverProfileDto, which is an object containing the ServerProfile details
+</pre>
+#### 3.6.2 getAllServerProfile
+The API aids in fetching the ServerProfileCollection details for all the ServerProfileCollection found under the current HP OneView. 
+
+<pre>
+public ServerProfileCollection getAllServerProfile(final RestParams params);
+
+where,
+params - is RestParams object containing the connection details
+
+returns - serverProfileCollectionDto, which is a object containing a collection of ServerProfile details
+</pre>
+#### 3.6.3 createServerProfile
+The API aids in creation of ServerProfile when provided with the ServerProfile details such as ServerProfile object or JsonRequest. It can process the request asynchronously or synchronously based on flag input. 
+
+<pre>
+public TaskResourceV2 createServerProfile(final RestParams params, final ServerProfile serverProfileDto, final boolean aSync, final boolean useJsonRequest);
+
+where,
+params - is RestParams object containing the connection details
+serverProfileDto -  is an object containing the ServerProfile details, used to create a ServerProfile
+aSync - is the flag input to process request asynchronously or synchronously
+useJsonRequest - the JsonRequest body is part of ServerProfile Object which takes in a String containing the new ServerProfile details which is converted to ServerProfile Object using adaptor and processed
+
+returns - taskResource, which returns the task status for the process
+</pre>
+#### 3.6.4 updateServerProfile
+The API takes in an ServerProfile object or JsonRequest and updates the existing ServerProfile based on resource Id. It can process the request asynchronously or synchronously based on flag input. 
+
+<pre>
+public TaskResourceV2 updateServerProfile(final RestParams params, final String resourceId, final ServerProfile serverProfileDto, final boolean aSync, final boolean useJsonRequest);
+
+where,
+params - is RestParams object containing the connection details
+resourceId - is the resourceId for ServerProfile as seen in HP OneView
+serverProfileDto -  is an object containing the ServerProfile details, used to create a ServerProfile
+aSync - is the flag input to process request asynchronously or synchronously
+useJsonRequest - the JsonRequest body is part of ServerProfile Object which takes in a String containing the update to be made, which is converted to ServerProfile Object using adaptor and processed
+
+returns - taskResource, which returns the task status for the process
+</pre>
+#### 3.6.5 deleteServerProfile
+The API aids in deleting a ServerProfile for the specified ServerProfile resourceId. It can process the request asynchronously or synchronously based on flag input. 
+
+<pre>
+public TaskResourceV2 deleteServerProfile(final RestParams params, final String resourceId, final boolean aSync);
+
+where,
+params - is RestParams object containing the connection details
+resourceId - is the resourceId for ServerProfile as seen in HP OneView
+aSync - is the flag input to process request asynchronously or synchronously
+
+returns - taskResource, which returns the task status for the process
+</pre>
+           
 ## 4. Listening on messages
 ### 4.1 State change message bus (SCMB)
 #### 4.1.1 TODO
