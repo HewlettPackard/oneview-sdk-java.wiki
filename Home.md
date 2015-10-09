@@ -9,31 +9,31 @@
         * 3.1.3 [createNetwork](https://github.com/HewlettPackard/oneview-sdk-java/wiki#313-createnetwork)
         * 3.1.4 [updateNetwork](https://github.com/HewlettPackard/oneview-sdk-java/wiki#314-updatenetwork)
         * 3.1.5 [deleteNetwork](https://github.com/HewlettPackard/oneview-sdk-java/wiki#315-deletenetwork)
-    * 3.2 NetworkSet
+    * 3.2 [NetworkSet](https://github.com/HewlettPackard/oneview-sdk-java/wiki#32-networkset)
         * 3.2.1 getNetworkSet
         * 3.2.2 getAllNetworkSet
         * 3.2.3 createNetworkSet
         * 3.2.4 updateNetworkSet
         * 3.2.5 deleteNetworkSet
-    * 3.3 LogicalInterconnectGroup
+    * 3.3 [LogicalInterconnectGroup](https://github.com/HewlettPackard/oneview-sdk-java/wiki#33-logicalinterconnectgroup)
         * 3.3.1 getLogicalInterconnectGroup   
         * 3.3.2 getAllLogicalInterconnectGroup
         * 3.3.3 createLogicalInterconnectGroup
         * 3.3.4 updateLogicalInterconnectGroup
         * 3.3.5 deleteLogicalInterconnectGroup
-    * 3.4 EnclosureGroup
+    * 3.4 [EnclosureGroup](https://github.com/HewlettPackard/oneview-sdk-java/wiki#34-enclosuregroup)
         * 3.4.1 getEnclosureGroup   
         * 3.4.2 getAllEnclosuresGroup
         * 3.4.3 createEnclosureGroup
         * 3.4.4 updateEnclosureGroup
         * 3.4.5 deleteEnclosureGroup
-    * 3.5 Enclosure
+    * 3.5 [Enclosures](https://github.com/HewlettPackard/oneview-sdk-java/wiki#35-enclosures)
         * 3.5.1 getEnclosure   
         * 3.5.2 getAllEnclosures
         * 3.5.3 createEnclosure
         * 3.5.4 updateEnclosure
         * 3.5.5 deleteEnclosure
-    * 3.6 ServerProfile
+    * 3.6 [ServerProfile](https://github.com/HewlettPackard/oneview-sdk-java/wiki#36-serverprofile)
         * 3.6.1 getServerProfile
         * 3.6.2 getAllServerProfile
         * 3.6.3 createServerProfile
