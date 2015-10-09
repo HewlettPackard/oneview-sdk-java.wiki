@@ -4,11 +4,11 @@
 * 2. [Getting Started](https://github.com/HewlettPackard/oneview-sdk-java/wiki#2-getting-started)
 * 3. [SDK API Reference](https://github.com/HewlettPackard/oneview-sdk-java/wiki#3-sdk-api-reference)
     * 3.1 [Network](https://github.com/HewlettPackard/oneview-sdk-java/wiki#31-network)
-        * 3.1.1 getNetwork
-        * 3.1.2 getAllNetworks
-        * 3.1.3 createNetwork
-        * 3.1.4 updateNetwork
-        * 3.1.5 deleteNetwork
+        * 3.1.1 [getNetwork](https://github.com/HewlettPackard/oneview-sdk-java/wiki#311-getnetwork)
+        * 3.1.2 [getAllNetworks](https://github.com/HewlettPackard/oneview-sdk-java/wiki#312-getallnetwork)
+        * 3.1.3 [createNetwork](https://github.com/HewlettPackard/oneview-sdk-java/wiki#313-createnetwork)
+        * 3.1.4 [updateNetwork](https://github.com/HewlettPackard/oneview-sdk-java/wiki#314-updatenetwork)
+        * 3.1.5 [deleteNetwork](https://github.com/HewlettPackard/oneview-sdk-java/wiki#315-deletenetwork)
     * 3.2 NetworkSet
         * 3.2.1 getNetworkSet
         * 3.2.2 getAllNetworkSet
@@ -152,7 +152,7 @@ resourceId  - is the resourceId for Network as seen in HP OneView
 
 returns  - networkDto, which is an object containing the Network details
 </pre>
-#### 3.1.2 getAllNetwork
+#### 3.1.2 getAllNetworks
 The API aids in fetching the Network details for all the Networks found under the current HP OneView. 
 <pre>
 public NetworkCollection getAllNetworks(final RestParams params);
