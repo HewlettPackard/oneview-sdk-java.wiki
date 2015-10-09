@@ -9,23 +9,36 @@
         * 3.1.3 createNetwork
         * 3.1.4 updateNetwork
         * 3.1.5 deleteNetwork
-    * 3.2 ServerProfile
-        * 3.2.1 getServerProfile
-        * 3.2.2 getAllServerProfile
-        * 3.2.3 createServerProfile
-        * 3.2.4 updateServerProfile
-        * 3.2.5 deleteServerProfile
-    * 3.3 Enclosure
-        * 3.3.1 getEnclosure   
-        * 3.3.2 getAllEnclosures
-        * 3.3.3 createEnclosure
-        * 3.3.4 updateEnclosure
-        * 3.3.5 deleteEnclosure
-    * 3.4 TODO
-        * 3.4.1 TODO
-        * ...             
-        * ...                                
-        * ....                            
+    * 3.2 NetworkSet
+        * 3.2.1 getNetworkSet
+        * 3.2.2 getAllNetworkSet
+        * 3.2.3 createNetworkSet
+        * 3.2.4 updateNetworkSet
+        * 3.2.5 deleteNetworkSet
+    * 3.3 LogicalInterconnectGroup
+        * 3.3.1 getLogicalInterconnectGroup   
+        * 3.3.2 getAllLogicalInterconnectGroup
+        * 3.3.3 createLogicalInterconnectGroup
+        * 3.3.4 updateLogicalInterconnectGroup
+        * 3.3.5 deleteLogicalInterconnectGroup
+    * 3.4 EnclosureGroup
+        * 3.4.1 getEnclosureGroup   
+        * 3.4.2 getAllEnclosuresGroup
+        * 3.4.3 createEnclosureGroup
+        * 3.4.4 updateEnclosureGroup
+        * 3.4.5 deleteEnclosureGroup
+    * 3.5 Enclosure
+        * 3.5.1 getEnclosure   
+        * 3.5.2 getAllEnclosures
+        * 3.5.3 createEnclosure
+        * 3.5.4 updateEnclosure
+        * 3.5.5 deleteEnclosure
+    * 3.6 ServerProfile
+        * 3.6.1 getServerProfile
+        * 3.6.2 getAllServerProfile
+        * 3.6.3 createServerProfile
+        * 3.6.4 updateServerProfile
+        * 3.6.5 deleteServerProfile                       
 * 4. Listening on messages
     * 4.1 State change message bus (SCMB)
         * 4.1.1 TODO
@@ -75,7 +88,7 @@ SDK has APIs to listen on SCMB (State Change Message Bus) and MSMB (Metric Servi
 
 ##### 3.Sample programs:
 
-To get started quickly, this SDK is bundled with sample programs under maven "samples" project. Users can leverage a majority of the code in sample programs to start using the SDK. The SDK includes sample programs for resources like Network, Network Set, Logical Interconnect Group, Enclosure Group, Enclosure, Storage System, Storage Pool, Storage Volume Template, Storage Volumes, Server Profiles, firmware, SCMB, and MSMB modules.
+To get started quickly, this SDK is bundled with sample programs under maven "samples" project. Users can leverage a majority of the code in the sample programs, to start using the SDK. The SDK includes sample programs for resources like Network, Network Set, Logical Interconnect Group, Enclosure Group, Enclosure, Storage System, Storage Pool, Storage Volume Template, Storage Volumes, Server Profiles, firmware, SCMB, and MSMB modules.
 
 ##### Release Name:
 
@@ -84,7 +97,7 @@ SDK is packaged as maven project "oneview-sdk-java-lib" and delivered. The maven
 ## 2. Getting Started
 ##### Software Requirement:
 
-Jdk 1.7 to compile and run SDK APIs Openssl and maven.
+Jdk 1.7 to compile and run SDK APIs OpenSSL and Maven.
 
 ##### Steps to generate keystore and truststore:
 <pre>
@@ -111,12 +124,13 @@ Jdk 1.7 to compile and run SDK APIs Openssl and maven.
 ##### How to create SDK library:
 <pre>
 1. Download the git projects to your local development environment.
-2. Run "mvn clean install" from top level pom.xml directory. This step creates SDK library as a jar file.
+2. Setup Maven.
+2. Run "mvn clean install" from the root directory. This creates SDK library as a jar file.
 </pre>
 
 ##### How to run samples:
 <pre>
-1. Setup "samples" project as maven project. This is a sub project. It has dependency has "oneview-sdk-java-lib" project.
+1. Setup "samples" project as maven project. This is a sub project. It has dependency on the "oneview-sdk-java-lib" project.
 2. Create truststore and keystore as mentioned above. These are currently placed in src/main/resource. But user is free to change the location.
 3. Edit SampleRestParam.java file to set appliance IP and credentials.
 4. Run any of the sample programs.
