@@ -9,12 +9,12 @@
         * 3.1.3 [createNetwork](https://github.com/HewlettPackard/oneview-sdk-java/wiki#313-createnetwork)
         * 3.1.4 [updateNetwork](https://github.com/HewlettPackard/oneview-sdk-java/wiki#314-updatenetwork)
         * 3.1.5 [deleteNetwork](https://github.com/HewlettPackard/oneview-sdk-java/wiki#315-deletenetwork)
-    * 3.2 [NetworkSet](https://github.com/HewlettPackard/oneview-sdk-java/wiki#32-networkset)
-        * 3.2.1 getNetworkSet
-        * 3.2.2 getAllNetworkSet
-        * 3.2.3 createNetworkSet
-        * 3.2.4 updateNetworkSet
-        * 3.2.5 deleteNetworkSet
+    * 3.2 [NetworkSets](https://github.com/HewlettPackard/oneview-sdk-java/wiki#32-networksets)
+        * 3.2.1 getNetworkSets
+        * 3.2.2 getAllNetworkSets
+        * 3.2.3 createNetworkSets
+        * 3.2.4 updateNetworkSets
+        * 3.2.5 deleteNetworkSets
     * 3.3 [LogicalInterconnectGroup](https://github.com/HewlettPackard/oneview-sdk-java/wiki#33-logicalinterconnectgroup)
         * 3.3.1 getLogicalInterconnectGroup   
         * 3.3.2 getAllLogicalInterconnectGroup
@@ -27,7 +27,7 @@
         * 3.4.3 createEnclosureGroup
         * 3.4.4 updateEnclosureGroup
         * 3.4.5 deleteEnclosureGroup
-    * 3.5 [Enclosures](https://github.com/HewlettPackard/oneview-sdk-java/wiki#35-enclosures)
+    * 3.5 [Enclosure](https://github.com/HewlettPackard/oneview-sdk-java/wiki#35-enclosure)
         * 3.5.1 [getEnclosure](https://github.com/HewlettPackard/oneview-sdk-java/wiki#351-getenclosure)  
         * 3.5.2 [getAllEnclosures](https://github.com/HewlettPackard/oneview-sdk-java/wiki#352-getallenclosures)
         * 3.5.3 [createEnclosure](https://github.com/HewlettPackard/oneview-sdk-java/wiki#353-createenclosure)
@@ -206,183 +206,225 @@ aSync - is the flag input to process request asynchronously or synchronously
 returns - taskResource, which returns the task status for the process
 </pre>
 
-### 3.2 NetworkSet
-"NetworkSet.java" is a data transfer object (DTO) that contains the information used to represent a collection of network that represents a network set in the system. It is passed in to the add/update networkSet REST api, and the add/update networkSet through the java client api. 
+### 3.2 NetworkSets
+"NetworkSets.java" is a data transfer object (DTO) that contains the information used to represent a collection of network that represents a network set in the system. It is passed in to the add/update networkSet REST api, and the add/update networkSet through the java client api. 
 
 
-#### 3.2.1 get
-The API aids in fetching the enclosure details for the specified enclosure resourceId.
+#### 3.2.1 getNetworkSets
+The API aids in fetching the NetworkSets details for the specified NetworkSets resourceId. 
 
 <pre>
-public Enclosures getEnclosure(final RestParams params, final String resourceId);
+public NetworkSets getNetworkSets(final RestParams params, final String resourceId);
 
 where,
 params - is RestParams object containing the connection details
-resourceId - is the resourceId for Enclosure as seen in HP OneView
+resourceId - is the resourceId for NetworkSet as seen in HP OneView
 
-returns - enclosuresDto, which is an object containing the enclosure details 
+returns - networkSetDto, which is an object containing the NetworkSet details.
 </pre>
-#### 3.2.2 getAll
-The API aids in fetching the Enclosure details for all Enclosure registered under current HP OneView .
+
+#### 3.2.2 getAllNetworkSets
+The API aids in fetching the NetworkSet details for all the NetworkSets found under the current HP OneView. 
 
 <pre>
-public EnclosureCollectionV2 getAllEnclosures(final RestParams params);
+public NetworkSetCollection getAllNetworkSets(final RestParams params);
 
 where,
 params - is RestParams object containing the connection details
 
-returns - enclosureCollectionDto, which is a object containing the collection of enclosure. 
+returns - networkSetCollectionDto, which is an object containing a collection of NetworkSet details. 
 </pre>
-#### 3.2.3 create
-The module aids in creation of enclosure when provided with the enclosure details as AddEnclosure object or JsonRequest. It can process the request asynchronously or synchronously based on flag input. 
+
+#### 3.2.3 createNetworkSet
+The API aids in creation of NetworkSet when provided with the NetworkSet details as NetworkSet object or JsonRequest. It can process the request asynchronously or synchronously based on flag input.
 
 <pre> 
-public TaskResourceV2 createEnclosure(final RestParams params, final AddEnclosureV2 addEnclosureDto, final boolean aSync, final boolean useJsonRequest); 
+public TaskResourceV2 createNetworkSet(final RestParams params, final NetworkSets networkSet, final boolean aSync, final boolean useJsonRequest); 
 
 where,
 params - is RestParams object containing the connection details
-addEnclosureDto - the connection details to fetch enclosure
+networkSet - is an object containing the NetworkSet details, used to create a NetworkSet
 aSync - is the flag input to process request asynchronously or synchronously
-useJsonRequest - the JsonRequest body is part of AddEnclosure Object which takes in a String containing the new Enclosure details, which is converted to AddEnclosure Object using adaptor and processed
+useJsonRequest - is the JsonRequest body is part of NetworkSet Object which takes in a String containing the new NetworkSet details, which is converted to NetworkSet Object using adaptor and processed. 
 
 returns - taskResource, which returns the task status for the process
 </pre>
-#### 3.2.4 update
-The API takes an Enclosure object or JsonRequest and updates the existing enclosure based on resource Id. It can process the request asynchronously or synchronously based on flag input. 
 
+#### 3.2.4 updateNetworkSet
+The API takes in an NetworkSet object or JsonRequest and updates the existing NetworkSet based on resource Id. It can process the request asynchronously or synchronously based on flag input. 
+ 
 <pre>
-public TaskResourceV2 updateEnclosure(final RestParams params, final String resourceId, final Enclosures enclosureDto, final boolean aSync, final boolean useJsonRequest); 
+public TaskResourceV2 updateNetworkSet(final RestParams params, final String resourceId, final NetworkSets networkSetDto, final boolean aSync, final boolean useJsonRequest);
 
 where,
 params - is RestParams object containing the connection details
-resourceId - is the resourceId for enclosure as seen in HP OneView
-enclosureDto - is an object that contains the update to be made to existing Enclosure pointed to by the above mentioned resourceId 
+resourceId - is the resourceId for NetworkSet as seen in HP OneView
+networkSetDto - is a object containing the NetworkSet details, used to update a NetworkSet
 aSync - is the flag input to process request asynchronously or synchronously
-useJsonRequest - the JsonRequest body is part of Enclosure object which takes in a String containing the update to be made, which is converted to Enclosure object using adaptor and processed
+useJsonRequest - the JsonRequest body is part of NetworkSet Object which takes in a String containing the update to be made, which is converted to NetworkSet Object using adaptor and processed.
 
 returns - taskResource, which returns the task status for the process
 </pre>
-#### 3.2.5 delete 
-The API aids in deleting a enclosure for the specified enclosure resourceId. It can process the request asynchronously or synchronously based on flag input. 
+
+#### 3.2.5 deleteNetworkSet 
+The API aids in deleting a NetworkSet for the specified NetworkSet resourceId. It can process the request asynchronously or synchronously based on flag input.
 
 <pre>  
-public TaskResourceV2 deleteEnclosure(final RestParams params, final String resourceId, final boolean aSync);
+public TaskResourceV2 deleteNetworkSet(final RestParams params, final String resourceId, final boolean aSync);
 
 where,
 params - is RestParams object containing the connection details
-resourceId - is the resourceId for enclosure as seen in HP OneView
+resourceId - is the resourceId for NetworkSet as seen in HP OneView
 aSync - is the flag input to process request asynchronously or synchronously
 
 returns - taskResource, which returns the task status for the process
 </pre>
+
 ### 3.3 LogicalInterconnectGroup
 "LogicalInterconnectGroups.java" is a data transfer object (DTO) that contains the information used to represent LogicalInterconnectGroups in the system. The LogicalInterconnectGroups DTO is a generic specification of a group of uplink set. The uplink set is used to channel the data (both vlan and fiber channel network) and the type of interconnect that is used in virtual connect. It is passed to the add/update logicalInterconnectGroups REST api, and the add/update logicalInterconnectGroups through java client api.
 
-#### 3.3.1 get
-The API aids in fetching the enclosure details for the specified enclosure resourceId.
+#### 3.3.1 getLogicalInterconnectGroup
+The API aids in fetching the LogicalInterconnectGroups details for the specified LogicalInterconnectGroups resourceId.
 
 <pre>
+ public LogicalInterconnectGroups getLogicalInterconnectGroup(RestParams params, String resourceId);
 
+where,
+params - is RestParams object containing the connection details
+resourceId - The resourceId for LogicalInterconnectGroups as seen in HP OneView
+
+returns - logicalInterconnectGroupsDto, which is a object containing the LogicalInterconnectGroups details
 </pre>
-#### 3.3.2 getAll
-The API aids in fetching the Enclosure details for all Enclosure registered under current HP OneView .
+
+#### 3.3.2 getAllLogicalInterconnectGroup
+The API aids in fetching the LogicalInterconnects details for all the LogicalInterconnectGroups found under the current HP OneView. 
 
 <pre>
+public LogicalInterconnectGroupCollectionV2 getAllLogicalInterconnectGroups(final RestParams params);
 
+where,
+params - is RestParams object containing the connection details
+
+returns - logicalInterconnectGroupsCollectionDto, which is a object containing a collection of LogicalInterconnectGroups details
 </pre>
-#### 3.3.3 create
+
+#### 3.3.3 createLogicalInterconnectGroup
 The module aids in creation of enclosure when provided with the enclosure details as AddEnclosure object or JsonRequest. It can process the request asynchronously or synchronously based on flag input. 
 
 <pre> 
-public TaskResourceV2 createEnclosure(final RestParams params, final AddEnclosureV2 addEnclosureDto, final boolean aSync, final boolean useJsonRequest); 
+public TaskResourceV2 createLogicalInterconnectGroup(final RestParams params, final LogicalInterconnectGroups logicalInterconnectGroupDto, final boolean aSync, final boolean useJsonRequest); 
 
 where,
+params - is RestParams object containing the connection details
+logicalInterconnectGroupDto - is a object containing the LogicalInterconnectGroups details, used to create a LogicalInterconnectGroups
+aSync - Flag input to process request asynchronously or synchronously
+useJsonRequest - The JsonRequest body is part of LogicalInterconnectGroups Object which takes in a String containing the new LogicalInterconnectGroups details, which is converted to LogicalInterconnectGroups Object using adaptor and processed
 
+returns - taskResource which returns the task status for the process
 </pre>
-#### 3.3.4 update
-The API takes an Enclosure object or JsonRequest and updates the existing enclosure based on resource Id. It can process the request asynchronously or synchronously based on flag input. 
+
+#### 3.3.4 updateLogicalInterconnectGroup
+The API takes an UplinkSet object or JsonRequest and updates the existing LogicalInterconnect based on resource Id. It can process the request asynchronously or synchronously based on flag input. 
 
 <pre>
+public TaskResourceV2 updateLogicalInterconnectGroup(final RestParams params, final String resourceId, final List<UplinkSet> uplinkSetDto, final boolean aSync, final boolean useJsonRequest); 
 
+where,
+params - is RestParams object containing the connection details
+resourceId - The resourceId for LogicalInterconnectGroups as seen in HP OneView
+uplinkSetDto - is an object containing the UplinkSet details. It is used to update a LogicalInterconnectGroups 
+aSync - Flag input to process request asynchronously or synchronously
+useJsonRequest - the JsonRequest body is part of LogicalInterconnectGroups object which takes in a String containing the update to be made, which is converted to LogicalInterconnectGroups object using adaptor and processed
+
+returns - taskResource which returns the task status for the process
 </pre>
-#### 3.3.5 delete
-The API aids in deleting a enclosure for the specified enclosure resourceId. It can process the request asynchronously or synchronously based on flag input. 
+
+#### 3.3.5 deleteLogicalInterconnectGroup
+The API aids in deleting a LogicalInterconnectGroup for the specified LogicalInterconnectGroup resourceId. It can process the request asynchronously or synchronously based on flag input. 
 
 <pre>  
+public TaskResourceV2 deleteLogicalInterconnectGroup(final RestParams params, final String resourceId, final boolean aSync);
 
+where,
+params - is RestParams object containing the connection details
+resourceId - The resourceId for LogicalInterconnectGroups as seen in HP OneView
+aSync - Flag input to process request asynchronously or synchronously
+
+returns - taskResource which returns the task status for the process
 </pre>
 
 ### 3.4 EnclosureGroup
-"EnclosureGroups.java" is a data transfer object (DTO) that contains the information used to represent a enclosure group in the system. It is used to pass details about the LIG that the enclosure group uses while adding an enclosure. It is passed to the add/update enclosureGroup REST api, and the add/update enclosureGroup through java client api.
+"EnclosureGroup.java" is a data transfer object (DTO) that contains the information used to represent a enclosure group in the system. It is used to pass details about the LIG that the enclosure group uses while adding an enclosure. It is passed to the add/update enclosureGroup REST api, and the add/update enclosureGroup through java client api.
 
 #### 3.4.1 getEnclosureGroup
-The API aids in fetching the enclosure details for the specified enclosure resourceId.
+The API aids in fetching the enclosure group details for the specified enclosure resourceId.
 
 <pre>
-public Enclosures getEnclosure(final RestParams params, final String resourceId);
+public EnclosureGroups getEnclosureGroup(final RestParams params, final String resourceId);
 
 where,
 params - is RestParams object containing the connection details
-resourceId - is the resourceId for Enclosure as seen in HP OneView
+resourceId - is the resourceId for Enclosure group as seen in HP OneView
 
-returns - enclosuresDto, which is an object containing the enclosure details 
+returns - enclosureGroupsDto, which is a object containing the enclosure group details
 </pre>
+
 #### 3.4.2 getAllEnclosureGroups
-The API aids in fetching the Enclosure details for all Enclosure registered under current HP OneView .
+The API aids in fetching the Enclosure group details for all Enclosure groups registered under current HP OneView .
 
 <pre>
-public EnclosureCollectionV2 getAllEnclosures(final RestParams params);
+public EnclosureGroupCollectionV2 getAllEnclosureGroups(final RestParams params);
 
 where,
 params - is RestParams object containing the connection details
 
-returns - enclosureCollectionDto, which is a object containing the collection of enclosure. 
+returns - enclosureGroupsCollectionDto, which is a object containing a collection of enclosure group details
 </pre>
+
 #### 3.4.3 createEnclosureGroup
-The module aids in creation of enclosure when provided with the enclosure details as AddEnclosure object or JsonRequest. It can process the request asynchronously or synchronously based on flag input. 
-
+The module aids in creation of enclosure group when provided with the enclosure group details as enclosure group object or JsonRequest. 
+ 
 <pre> 
-public TaskResourceV2 createEnclosure(final RestParams params, final AddEnclosureV2 addEnclosureDto, final boolean aSync, final boolean useJsonRequest); 
+public EnclosureGroups createEnclosureGroup(final RestParams params, final EnclosureGroups enclosureGroupsDto, final boolean useJsonRequest); 
 
 where,
 params - is RestParams object containing the connection details
-addEnclosureDto - the connection details to fetch enclosure
-aSync - is the flag input to process request asynchronously or synchronously
-useJsonRequest - the JsonRequest body is part of AddEnclosure Object which takes in a String containing the new Enclosure details, which is converted to AddEnclosure Object using adaptor and processed
+enclosureGroupsDto - is a object containing the EnclosureGroup details, used to create a Enclosure group
+useJsonRequest - the JsonRequest body is part of EnclosureGroup Object which takes in a String containing the new EnclosureGroup details, which is converted to EnclosureGroup Object using adaptor and processed
 
-returns - taskResource, which returns the task status for the process
+returns - enclosureGroupsDto, which is an object that contains the created enclosure group details
 </pre>
+
 #### 3.4.4 updateEnclosureGroup
-The API takes an Enclosure object or JsonRequest and updates the existing enclosure based on resource Id. It can process the request asynchronously or synchronously based on flag input. 
+The API takes in an Enclosure group object or JsonRequest and updates the existing enclosure group based on resource Id.
 
 <pre>
-public TaskResourceV2 updateEnclosure(final RestParams params, final String resourceId, final Enclosures enclosureDto, final boolean aSync, final boolean useJsonRequest); 
+public EnclosureGroups updateEnclosureGroup(final RestParams params, final String resourceId, final EnclosureGroups enclosureGroup, final boolean useJsonRequest);
 
 where,
 params - is RestParams object containing the connection details
-resourceId - is the resourceId for enclosure as seen in HP OneView
-enclosureDto - is an object that contains the update to be made to existing Enclosure pointed to by the above mentioned resourceId 
-aSync - is the flag input to process request asynchronously or synchronously
-useJsonRequest - the JsonRequest body is part of Enclosure object which takes in a String containing the update to be made, which is converted to Enclosure object using adaptor and processed
+resourceId - is the resourceId for enclosure group as seen in HP OneView
+enclosureGroup - is an object containing the update to be made to existing EnclosureGroup pointed to by the above mentioned resourceId
+useJsonRequest - the JsonRequest body is part of EnclosureGroup Object which takes in a String containing the update to be made, which is converted to EnclosureGroup Object using adaptor and processed
 
-returns - taskResource, which returns the task status for the process
+returns - enclosureGroupsDto, which is a object containing the updated enclosure group details
 </pre>
+
 #### 3.4.5 deleteEnclosureGroup 
-The API aids in deleting a enclosure for the specified enclosure resourceId. It can process the request asynchronously or synchronously based on flag input. 
-
-<pre>  
-public TaskResourceV2 deleteEnclosure(final RestParams params, final String resourceId, final boolean aSync);
+The API aids in deleting an enclosure group for the specified enclosure group resourceId. 
+ 
+<pre>
+public String deleteEnclosureGroup(final RestParams params, final String resourceId);
 
 where,
 params - is RestParams object containing the connection details
-resourceId - is the resourceId for enclosure as seen in HP OneView
-aSync - is the flag input to process request asynchronously or synchronously
+resourceId - is the resourceId for enclosure group as seen in HP OneView
 
-returns - taskResource, which returns the task status for the process
+returns - an empty string on successful deletion or else an error message
 </pre>
 
-### 3.5 Enclosures
-"Enclosures.java" is a data transfer object (DTO) that contains the information used to represent an enclosure in the system. It is passed in to the add/update enclosure REST api, and the add/update enclosure through java client api. 
+### 3.5 Enclosure
+"Enclosure.java" is a data transfer object (DTO) that contains the information used to represent an enclosure in the system. It is passed in to the add/update enclosure REST api, and the add/update enclosure through java client api. 
 
 #### 3.5.1 getEnclosure
 The API aids in fetching the enclosure details for the specified enclosure resourceId.
