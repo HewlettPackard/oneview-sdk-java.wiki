@@ -658,6 +658,27 @@ User then can make GET call to retrieve the updated Network resource.
 taskResourceV2 = networkClient.deleteNetwork(params, resourceId, false);
 </pre>
 [Back to Top](https://github.com/HewlettPackard/oneview-sdk-java/wiki#contents)
-### 6.3 ServerProfile
-#### 6.3.1 TODO
+### 6.3 NetworkSet
+NetworkSetClientSample is a sample program to consume a consolidated set of ethernet network resource of HP OneView. It invokes APIs of NetworkSetClient which is in sdk library to perform GET/PUT/POST/DELETE operations network set resource.
+
+#### 6.3.1 getNetworkSet
+User can get the Network DTO by using resourceId or name.
+##### 6.3.1.1 getNetworkByName
+<pre>
+networkSetDto = networkSetClient.getNetworkSets(params, resourceId);
+</pre>
+##### 6.3.1.2 getNetworkByName
+
 #### 6.3.2 TODO
+### 6.4 LogicalInterconnectGroup
+#### 6.4.1 TODO
+#### 6.4.2 TODO
+### 6.5 EnlcosureGroup
+#### 6.5.1 TODO
+#### 6.5.2 TODO
+### 6.6 Enclosure
+#### 6.6.1 TODO
+#### 6.6.2 TODO
+### 6.7 ServerProfile
+#### 6.7.1 TODO
+#### 6.7.2 TODO
