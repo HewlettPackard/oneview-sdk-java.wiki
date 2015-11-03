@@ -49,7 +49,6 @@
         * 5.1.1 TODO
     * 5.2 [Logging](https://github.com/HewlettPackard/oneview-sdk-java/wiki#52-logging)
         * 5.2.1 TODO  
- 
 * 6. [Samples](https://github.com/HewlettPackard/oneview-sdk-java/wiki#6-samples)
     * 6.1 [Common APIs and Objects](https://github.com/HewlettPackard/oneview-sdk-java/wiki#61-common-apis-and-objects)
         * 6.1.1 [RestParams](https://github.com/HewlettPackard/oneview-sdk-java/wiki#611-restparams)
