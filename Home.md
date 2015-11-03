@@ -621,7 +621,7 @@ returns - Network Collection DTO
 </pre>
 
 #### 6.2.3 createNetwork
-<pre>
+
 OneView credentials:
 <pre>
 params = HPOneViewCredential.createCredentials();
@@ -638,7 +638,7 @@ where,
 taskResourceV2 - is the TaskResource object. Most of the POST, PUT and DEL API return TASKResource to user.
 NetworkDto - is Network DTO
 params - is the Connection Object
-resorceId - is the Network resource ID
+resourceId - is the Network resource ID
 
 returns - Network DTO
 </pre>
