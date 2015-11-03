@@ -570,15 +570,11 @@ returns - taskResource, which returns the task status for the process
 ## 4. Listening on messages
 _To be updated_
 ### 4.1 State change message bus (SCMB)
-#### 4.1.1 TODO
 ### 4.2 Metrics Streaming message bus (MSMB)
-#### 4.2.1 TODO
 ## 5. Exceptions and Logging
 _To be updated_
 ### 5.1 Exceptions
-#### 5.1.1 TODO
-### 5.2 Logging
-#### 5.2.1 TODO     
+### 5.2 Logging  
 ## 6. Samples
 ### 6.1 Common APIs and Objects
 #### 6.1.1 RestParams
@@ -588,8 +584,6 @@ Below sample line of code creates and returns the RestParams object.
 params = HPOneViewCredential.createCredentials();
 </pre>                                                                
 You can see this line of code before invoking any SDK APIs.
-
-#### 6.1.2 TODO
 
 ### 6.2 Network
 NetworkClientSample is a sample program to consume ethernet networks resource of HP OneView.
@@ -622,27 +616,33 @@ networkCollectionDto = networkClient.getAllNetworks(params);
 
 where,
 networkCollectionDto - is list of Network DTO
+
+returns - Network Collection DTO
 </pre>
 
 #### 6.2.3 createNetwork
 <pre>
-// OneView credentials
+OneView credentials:
+<pre>
 params = HPOneViewCredential.createCredentials();
- 
-// create network request body
+</pre> 
+create network request body:
+<pre>
 final Network networkDto = buildNetworkDto();
-
+</pre> 
 then make sdk service call to get resource aSync parameter indicates sync vs async useJsonRequest parameter indicates whether json input request present or not
-
+<pre>
 taskResourceV2 = networkClient.createNetwork(params, networkDto, false, false);
 
-where taskResourceV2 is TaskResource object. Most of the POST, PUT and DEL API return TASKResource to user.
+where,
+taskResourceV2 - is the TaskResource object. Most of the POST, PUT and DEL API return TASKResource to user.
+NetworkDto - is Network DTO
+params - is the Connection Object
+resorceId - is the Network resource ID
 
-where serverProfileDto is ServerProfile DTO
-where params is Connection Object
-and resorceId is server profile resource ID
-return ServerProfile DTO
+returns - Network DTO
 </pre>
+
 #### 6.2.4 updateNetwork
 Before updating, get the Network resource that you are planning to update by using
 networkDto = networkClient.getNetworkByName(params, resourceName);
@@ -663,20 +663,99 @@ User then can make GET call to retrieve the updated Network resource.
 #### 6.2.5 deleteNetwork
 <pre>
 taskResourceV2 = networkClient.deleteNetwork(params, resourceId, false);
+
+returns - the task resource object
 </pre>
 [Back to Top](https://github.com/HewlettPackard/oneview-sdk-java/wiki#contents)
+
 ### 6.3 NetworkSet
 NetworkSetClientSample is a sample program to consume a consolidated set of ethernet network resource of HP OneView. It invokes APIs of NetworkSetClient which is in sdk library to perform GET/PUT/POST/DELETE operations network set resource.
 
 #### 6.3.1 getNetworkSet
-User can get the Network DTO by using resourceId or name.
-##### 6.3.1.1 getNetworkByName
+User can get the NetworkSet DTO by using resourceId or name.
+##### 6.3.1.1 getNetworkSetByID
 <pre>
 networkSetDto = networkSetClient.getNetworkSets(params, resourceId);
-</pre>
-##### 6.3.1.2 getNetworkByName
 
-#### 6.3.2 TODO
+where,
+resourceId - is the network resource id
+
+returns - Network Set DTO
+</pre>
+##### 6.3.1.2 getNetworkSetByName
+<pre>
+networkSetDto = networkSetClient.getNetworkSetsByName(params, resourceName);
+
+where,
+resourceName - is the network name
+
+returns - Network Set DTO
+</pre>
+
+#### 6.3.2 getAllNetworkSet
+<pre>
+networkSetCollectionDto = networkSetClient.getAllNetworkSets(params);
+
+where,
+networkSetCollectionDto - is list of Network Set DTO
+
+returns - Network Set Collection DTO
+</pre>
+
+#### 6.3.3 createNetworkSet
+<pre>
+OneView credentials: 
+<pre>
+params = HPOneViewCredential.createCredentials(); 
+</pre> 
+Create network set request body: 
+<pre>
+final NetworkSets networkSetDto = resourceDtoUtils.buildNetworkSetDto(params, resourceName, networkNames); 
+</pre>
+then make sdk service call to get resource aSync parameter, sync vs async useJsonRequest parameter indicates whether json input request is present or not.
+<pre>
+taskResourceV2 = networkSetClient.createNetworkSet(params, networkSetDto, false, false); 
+
+where, 
+taskResourceV2 - is TaskResource object. Most of the POST, PUT, and DEL API return TASKResource to user.
+networkSetDto - is the Network Set DTO
+params - is Connection Object
+resorceId - is Network Set resource ID
+
+returns - Network Set DTO
+</pre>
+
+#### 6.3.4 updateNetworkSet
+Before updating, get the Network Set resource that you are planning to update by using
+<pre>
+networkSetDto = networkSetClient.getNetworkSetsByName(params, resourceName);
+</pre>
+then make some changes to DTO
+Example:
+<pre>
+networkSetDto.setName(resourceName + "_updated");
+</pre>
+then invoke updateNetworkSet API by calling:
+<pre>
+taskResourceV2 = networkSetClient.updateNetworkSet(params, resourceId, networkSetDto, false, false);
+</pre>                                                                
+Most asynchronous methods return task resource object to user. More details about task resource can be
+found the HP OneView online documentation.
+SDK will monitor the task resource to check whether update task is completed or not.
+User then can make GET call to retrieve the updated Network resource.
+
+#### 6.3.5 deleteNetworkSet
+<pre>
+taskResourceV2 = networkSetClient.deleteNetworkSet(params, resourceId, false);
+
+where,
+resourceId - is the network resource id
+
+returns - the task resource object
+</pre>
+
+[Back to Top](https://github.com/HewlettPackard/oneview-sdk-java/wiki#contents)
+
 ### 6.4 LogicalInterconnectGroup
 #### 6.4.1 TODO
 #### 6.4.2 TODO
