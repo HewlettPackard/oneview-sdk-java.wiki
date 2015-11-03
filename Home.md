@@ -39,15 +39,15 @@
         * 3.6.3 [createServerProfile](https://github.com/HewlettPackard/oneview-sdk-java/wiki#363-createserverprofile)
         * 3.6.4 [updateServerProfile](https://github.com/HewlettPackard/oneview-sdk-java/wiki#364-updateserverprofile)
         * 3.6.5 [deleteServerProfile](https://github.com/HewlettPackard/oneview-sdk-java/wiki#365-deleteserverprofile)                     
-* 4. Listening on messages
-    * 4.1 State change message bus (SCMB)
+* 4. [Listening on messages](https://github.com/HewlettPackard/oneview-sdk-java/wiki#4-listening-on-messages)
+    * 4.1 [State change message bus (SCMB)](https://github.com/HewlettPackard/oneview-sdk-java/wiki#41-state-change-message-bus-scmb)
         * 4.1.1 TODO
-    * 4.2 Metrics Streaming message bus (MSMB)
+    * 4.2 [Metrics Streaming message bus (MSMB)](https://github.com/HewlettPackard/oneview-sdk-java/wiki#42-metrics-streaming-message-bus-msmb)
         * 4.2.1 TODO
-* 5. Exceptions and Logging
-    * 5.1 Exceptions
+* 5. [Exceptions and Logging](https://github.com/HewlettPackard/oneview-sdk-java/wiki#5-exceptions-and-logging)
+    * 5.1 [Exceptions](https://github.com/HewlettPackard/oneview-sdk-java/wiki#51-exceptions)
         * 5.1.1 TODO
-    * 5.2 Logging
+    * 5.2 [Logging](https://github.com/HewlettPackard/oneview-sdk-java/wiki#52-logging)
         * 5.2.1 TODO     
 * 6. [Samples](https://github.com/HewlettPackard/oneview-sdk-java/wiki#6-samples)
     * 6.1 [Common APIs and Objects](https://github.com/HewlettPackard/oneview-sdk-java/wiki#61-common-apis-and-objects)
