@@ -41,9 +41,7 @@
         * 3.6.5 [deleteServerProfile](https://github.com/HewlettPackard/oneview-sdk-java/wiki#365-deleteserverprofile)                     
 * 4. [Listening on messages](https://github.com/HewlettPackard/oneview-sdk-java/wiki#4-listening-on-messages)
     * 4.1 [State change message bus (SCMB)](https://github.com/HewlettPackard/oneview-sdk-java/wiki#41-state-change-message-bus-scmb)
-/*
         * 4.1.1 TODO
-*/
     * 4.2 [Metrics Streaming message bus (MSMB)](https://github.com/HewlettPackard/oneview-sdk-java/wiki#42-metrics-streaming-message-bus-msmb)
         * 4.2.1 TODO
 * 5. [Exceptions and Logging](https://github.com/HewlettPackard/oneview-sdk-java/wiki#5-exceptions-and-logging)
