@@ -568,11 +568,13 @@ returns - taskResource, which returns the task status for the process
 </pre>
 [Back to Top](https://github.com/HewlettPackard/oneview-sdk-java/wiki#contents)           
 ## 4. Listening on messages
+_To be updated_
 ### 4.1 State change message bus (SCMB)
 #### 4.1.1 TODO
 ### 4.2 Metrics Streaming message bus (MSMB)
 #### 4.2.1 TODO
 ## 5. Exceptions and Logging
+_To be updated_
 ### 5.1 Exceptions
 #### 5.1.1 TODO
 ### 5.2 Logging
