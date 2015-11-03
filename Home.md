@@ -626,11 +626,11 @@ OneView credentials:
 <pre>
 params = HPOneViewCredential.createCredentials();
 </pre> 
-create network request body:
+Create network request body:
 <pre>
 final Network networkDto = buildNetworkDto();
 </pre> 
-then make sdk service call to get resource aSync parameter indicates sync vs async useJsonRequest parameter indicates whether json input request present or not
+Then make sdk service call to get resource aSync parameter, sync vs async useJsonRequest parameter indicates whether json input request present or not.
 <pre>
 taskResourceV2 = networkClient.createNetwork(params, networkDto, false, false);
 
@@ -703,7 +703,7 @@ returns - Network Set Collection DTO
 </pre>
 
 #### 6.3.3 createNetworkSet
-<pre>
+
 OneView credentials: 
 <pre>
 params = HPOneViewCredential.createCredentials(); 
@@ -712,7 +712,7 @@ Create network set request body:
 <pre>
 final NetworkSets networkSetDto = resourceDtoUtils.buildNetworkSetDto(params, resourceName, networkNames); 
 </pre>
-then make sdk service call to get resource aSync parameter, sync vs async useJsonRequest parameter indicates whether json input request is present or not.
+Then make sdk service call to get resource aSync parameter, sync vs async useJsonRequest parameter indicates whether json input request is present or not.
 <pre>
 taskResourceV2 = networkSetClient.createNetworkSet(params, networkSetDto, false, false); 
 
