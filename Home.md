@@ -49,21 +49,26 @@
         * 5.1.1 TODO
     * 5.2 Logging
         * 5.2.1 TODO     
-* 6. Samples
-    * 6.1 Common APIs and Objects
-        * 6.1.1 RestParams
+* 6. [Samples](https://github.com/HewlettPackard/oneview-sdk-java/wiki#6-samples)
+    * 6.1 [Common APIs and Objects](https://github.com/HewlettPackard/oneview-sdk-java/wiki#61-common-apis-and-objects)
+        * 6.1.1 [RestParams](https://github.com/HewlettPackard/oneview-sdk-java/wiki#611-restparams)
         * 6.1.2 TODO
-    * 6.2 Network
-        * 6.2.1 getNetwork
-        * 6.2.1.1 getNetworkById
-        * 6.2.1.2 getNetworkByName
-        * 6.2.2 getAllNetwork
-        * 6.2.3 createNetwork
-        * 6.2.4 updateNetwork
-        * 6.2.5 deleteNetwork
-    * 6.3 ServerProfile
-        * 6.3.1
-        * 6.3.2
+    * 6.2 [Network](https://github.com/HewlettPackard/oneview-sdk-java/wiki#62-network)
+        * 6.2.1 [getNetwork](https://github.com/HewlettPackard/oneview-sdk-java/wiki#621-getnetwork)
+        * 6.2.1.1 [getNetworkById](https://github.com/HewlettPackard/oneview-sdk-java/wiki#6211-getnetworkbyid)
+        * 6.2.1.2 [getNetworkByName](https://github.com/HewlettPackard/oneview-sdk-java/wiki#6212-getnetworkbyname)
+        * 6.2.2 [getAllNetwork](https://github.com/HewlettPackard/oneview-sdk-java/wiki#622-getallnetwork)
+        * 6.2.3 [createNetwork](https://github.com/HewlettPackard/oneview-sdk-java/wiki#623-createnetwork)
+        * 6.2.4 [updateNetwork](https://github.com/HewlettPackard/oneview-sdk-java/wiki#624-updatenetwork)
+        * 6.2.5 [deleteNetwork](https://github.com/HewlettPackard/oneview-sdk-java/wiki#625-deletenetwork)
+    * 6.3 [NetworkSet](https://github.com/HewlettPackard/oneview-sdk-java/wiki#63-networkset)
+        * 6.3.1 [getNetworkSet](https://github.com/HewlettPackard/oneview-sdk-java/wiki#631-getnetworkset)
+        * 6.3.1.1 [getNetworkByName](https://github.com/HewlettPackard/oneview-sdk-java/wiki#6311-getnetworkbyname)
+        * 6.3.1.2 [getNetworkByName](https://github.com/HewlettPackard/oneview-sdk-java/wiki#6312-getnetworkbyname)
+    * 6.4 [LogicalInterconnectGroup](https://github.com/HewlettPackard/oneview-sdk-java/wiki#64-logicalinterconnectgroup)
+    * 6.5 [EnlcosureGroup](https://github.com/HewlettPackard/oneview-sdk-java/wiki#65-enlcosuregroup)
+    * 6.6 [Enclosure](https://github.com/HewlettPackard/oneview-sdk-java/wiki#66-enclosure)
+    * 6.7 [ServerProfile](https://github.com/HewlettPackard/oneview-sdk-java/wiki#67-serverprofile)     
 
 ## 1. Overview
 HP OneView is a fresh approach to converged infrastructure management, inspired by the way you expect to work, with a single integrated view of your IT infrastructure.
