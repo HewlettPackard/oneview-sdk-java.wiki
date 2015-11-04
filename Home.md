@@ -66,7 +66,7 @@
         * 6.3.1.1 [getNetworkByName](https://github.com/HewlettPackard/oneview-sdk-java/wiki#6311-getnetworkbyname)
         * 6.3.1.2 [getNetworkByName](https://github.com/HewlettPackard/oneview-sdk-java/wiki#6312-getnetworkbyname)
     * 6.4 [LogicalInterconnectGroup](https://github.com/HewlettPackard/oneview-sdk-java/wiki#64-logicalinterconnectgroup)
-    * 6.5 [EnlcosureGroup](https://github.com/HewlettPackard/oneview-sdk-java/wiki#65-enlcosuregroup)
+    * 6.5 [EnclosureGroup](https://github.com/HewlettPackard/oneview-sdk-java/wiki#65-enclosuregroup)
     * 6.6 [Enclosure](https://github.com/HewlettPackard/oneview-sdk-java/wiki#66-enclosure)
     * 6.7 [ServerProfile](https://github.com/HewlettPackard/oneview-sdk-java/wiki#67-serverprofile)     
 
@@ -597,7 +597,6 @@ networkDto = networkClient.getNetwork(params, resourceId);
 where,
 resourceId - is the network resource id
 
-returns - Network DTO
 </pre>
 
 ##### 6.2.1.2 getNetworkByName
@@ -607,7 +606,6 @@ networkDto = networkClient.getNetworkByName(params, resourceName);
 where,
 resourceName - is the network name
 
-returns - Network DTO
 </pre>
 
 #### 6.2.2 getAllNetwork
@@ -617,7 +615,6 @@ networkCollectionDto = networkClient.getAllNetworks(params);
 where,
 networkCollectionDto - is list of Network DTO
 
-returns - Network Collection DTO
 </pre>
 
 #### 6.2.3 createNetwork
@@ -640,7 +637,6 @@ NetworkDto - is Network DTO
 params - is the Connection Object
 resourceId - is the Network resource ID
 
-returns - Network DTO
 </pre>
 
 #### 6.2.4 updateNetwork
@@ -664,7 +660,6 @@ User then can make GET call to retrieve the updated Network resource.
 <pre>
 taskResourceV2 = networkClient.deleteNetwork(params, resourceId, false);
 
-returns - the task resource object
 </pre>
 [Back to Top](https://github.com/HewlettPackard/oneview-sdk-java/wiki#contents)
 
@@ -680,7 +675,6 @@ networkSetDto = networkSetClient.getNetworkSets(params, resourceId);
 where,
 resourceId - is the network resource id
 
-returns - Network Set DTO
 </pre>
 ##### 6.3.1.2 getNetworkSetByName
 <pre>
@@ -689,7 +683,6 @@ networkSetDto = networkSetClient.getNetworkSetsByName(params, resourceName);
 where,
 resourceName - is the network name
 
-returns - Network Set DTO
 </pre>
 
 #### 6.3.2 getAllNetworkSet
@@ -699,11 +692,9 @@ networkSetCollectionDto = networkSetClient.getAllNetworkSets(params);
 where,
 networkSetCollectionDto - is list of Network Set DTO
 
-returns - Network Set Collection DTO
 </pre>
 
 #### 6.3.3 createNetworkSet
-
 OneView credentials: 
 <pre>
 params = HPOneViewCredential.createCredentials(); 
@@ -720,9 +711,8 @@ where,
 taskResourceV2 - is TaskResource object. Most of the POST, PUT, and DEL API return TASKResource to user.
 networkSetDto - is the Network Set DTO
 params - is Connection Object
-resorceId - is Network Set resource ID
+resourceId - is Network Set resource ID
 
-returns - Network Set DTO
 </pre>
 
 #### 6.3.4 updateNetworkSet
@@ -751,7 +741,6 @@ taskResourceV2 = networkSetClient.deleteNetworkSet(params, resourceId, false);
 where,
 resourceId - is the network resource id
 
-returns - the task resource object
 </pre>
 
 [Back to Top](https://github.com/HewlettPackard/oneview-sdk-java/wiki#contents)
@@ -759,7 +748,7 @@ returns - the task resource object
 ### 6.4 LogicalInterconnectGroup
 #### 6.4.1 TODO
 #### 6.4.2 TODO
-### 6.5 EnlcosureGroup
+### 6.5 EnclosureGroup
 #### 6.5.1 TODO
 #### 6.5.2 TODO
 ### 6.6 Enclosure
