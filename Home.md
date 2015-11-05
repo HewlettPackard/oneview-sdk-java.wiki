@@ -596,7 +596,6 @@ networkDto = networkClient.getNetwork(params, resourceId);
 
 where,
 resourceId - is the network resource id
-
 </pre>
 
 ##### 6.2.1.2 getNetworkByName
@@ -605,7 +604,6 @@ networkDto = networkClient.getNetworkByName(params, resourceName);
 
 where,
 resourceName - is the network name
-
 </pre>
 
 #### 6.2.2 getAllNetwork
@@ -613,8 +611,7 @@ resourceName - is the network name
 networkCollectionDto = networkClient.getAllNetworks(params);
 
 where,
-networkCollectionDto - is list of Network DTO
-
+networkCollectionDto - is the list of network DTO
 </pre>
 
 #### 6.2.3 createNetwork
@@ -627,32 +624,34 @@ Create network request body:
 <pre>
 final Network networkDto = buildNetworkDto();
 </pre> 
-Then make sdk service call to get resource aSync parameter, sync vs async useJsonRequest parameter indicates whether json input request present or not.
+Then make sdk service call to get resource aSync parameter. Sync vs async useJsonRequest parameter indicates whether json input request is present or not.
 <pre>
 taskResourceV2 = networkClient.createNetwork(params, networkDto, false, false);
 
 where,
-taskResourceV2 - is the TaskResource object. Most of the POST, PUT and DEL API return TASKResource to user.
-NetworkDto - is Network DTO
+taskResourceV2 - is the task resource object. Most of the POST, PUT, and DEL API returns taskResource to user.
+NetworkDto - is the network DTO
 params - is the Connection Object
-resourceId - is the Network resource ID
-
+resourceId - is the network resource ID
 </pre>
 
 #### 6.2.4 updateNetwork
-Before updating, get the Network resource that you are planning to update by using
+Before updating, get the network resource that you are planning to update by using:
+<pre>
 networkDto = networkClient.getNetworkByName(params, resourceName);
+</pre>
 then make some changes to DTO
+
 Example:
 <pre>
 networkDto.setName(resourceName + "_updated");
 </pre>
-then invoke updateNetwork API by calling
+then invoke updateNetwork API by calling:
 <pre>
 taskResourceV2 = networkClient.updateNetwork(params, resourceId, networkDto, false, false);
 </pre>                                                                
-Most asynchronous methods return task resource object to user. More details about task resource can be
-found the HP OneView online documentation.
+Most asynchronous methods return task resource object to the user. More details about task resource can be
+found in the HP OneView online documentation.
 SDK will monitor the task resource to check whether update task is completed or not.
 User then can make GET call to retrieve the updated Network resource.
 
@@ -660,7 +659,10 @@ User then can make GET call to retrieve the updated Network resource.
 <pre>
 taskResourceV2 = networkClient.deleteNetwork(params, resourceId, false);
 
+where,
+resourceId - is the network resource ID
 </pre>
+
 [Back to Top](https://github.com/HewlettPackard/oneview-sdk-java/wiki#contents)
 
 ### 6.3 NetworkSet
@@ -674,7 +676,6 @@ networkSetDto = networkSetClient.getNetworkSets(params, resourceId);
 
 where,
 resourceId - is the network resource id
-
 </pre>
 ##### 6.3.1.2 getNetworkSetByName
 <pre>
@@ -682,7 +683,6 @@ networkSetDto = networkSetClient.getNetworkSetsByName(params, resourceName);
 
 where,
 resourceName - is the network name
-
 </pre>
 
 #### 6.3.2 getAllNetworkSet
@@ -691,7 +691,6 @@ networkSetCollectionDto = networkSetClient.getAllNetworkSets(params);
 
 where,
 networkSetCollectionDto - is list of Network Set DTO
-
 </pre>
 
 #### 6.3.3 createNetworkSet
@@ -712,7 +711,6 @@ taskResourceV2 - is TaskResource object. Most of the POST, PUT, and DEL API retu
 networkSetDto - is the Network Set DTO
 params - is Connection Object
 resourceId - is Network Set resource ID
-
 </pre>
 
 #### 6.3.4 updateNetworkSet
@@ -740,20 +738,51 @@ taskResourceV2 = networkSetClient.deleteNetworkSet(params, resourceId, false);
 
 where,
 resourceId - is the network resource id
-
 </pre>
 
 [Back to Top](https://github.com/HewlettPackard/oneview-sdk-java/wiki#contents)
 
 ### 6.4 LogicalInterconnectGroup
-#### 6.4.1 TODO
-#### 6.4.2 TODO
+LogicalInterconnectGroupClientSample is a sample program, acts as a recipe for representing the available networks, uplink sets, stacking links, and interconnect settings for a set of physical interconnects in a single enclosure of HP OneView to a logical interconnect group. It invokes APIs of LogicalInterconnectGroupClient which is in sdk library to perform GET/PUT/POST/DELETE operations on logical interconnect group resource.
+
+#### 6.4.1 getLogicalInterconnectGroup
+#### 6.4.1.1 getLogicalInterconnectGroupById
+#### 6.4.1.2 getLogicalInterconnectGroupByName
+#### 6.4.2 getAllLogicalInterconnectGroups
+#### 6.4.3 createLogicalInterconnectGroups
+#### 6.4.4 updateAllLogicalInterconnectGroups
+#### 6.4.5 deleteAllLogicalInterconnectGroups
+
+[Back to Top](https://github.com/HewlettPackard/oneview-sdk-java/wiki#contents)
 ### 6.5 EnclosureGroup
-#### 6.5.1 TODO
-#### 6.5.2 TODO
+#### 6.5.1 getEnclosureGroup
+#### 6.5.1.1 getEnclosureGroupById
+#### 6.5.1.2 getEnclosureGroupByName
+#### 6.5.2 getAllEnclosureGroup
+#### 6.5.3 createEnclosureGroup
+#### 6.5.4 updateEnclosureGroup
+#### 6.5.5 deleteEnclosureGroup
+
+[Back to Top](https://github.com/HewlettPackard/oneview-sdk-java/wiki#contents)
+
 ### 6.6 Enclosure
-#### 6.6.1 TODO
-#### 6.6.2 TODO
+#### 6.6.1 getEnclosure
+#### 6.6.1.1 getEnclosureById
+#### 6.6.1.2 getEnclosureByName
+#### 6.6.2 getAllEnclosure
+#### 6.6.3 createEnclosure
+#### 6.6.4 updateEnclosure
+#### 6.6.5 deleteEnclosure
+
+[Back to Top](https://github.com/HewlettPackard/oneview-sdk-java/wiki#contents)
+
 ### 6.7 ServerProfile
-#### 6.7.1 TODO
-#### 6.7.2 TODO
+#### 6.7.1 getServerProfile
+#### 6.7.1.1 getServerProfileById
+#### 6.7.1.2 getServerProfileByName
+#### 6.7.2 getAllServerProfile
+#### 6.7.3 createServerProfile
+#### 6.7.4 updateServerProfile
+#### 6.7.5 deleteServerProfile
+
+[Back to Top](https://github.com/HewlettPackard/oneview-sdk-java/wiki#contents)
