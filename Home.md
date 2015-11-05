@@ -786,7 +786,10 @@ LogicalInterconnectGroupClientSample is a sample program, acts as a recipe for r
 #### 6.4.5 deleteAllLogicalInterconnectGroups
 
 [Back to Top](https://github.com/HewlettPackard/oneview-sdk-java/wiki#contents)
+
 ### 6.5 EnclosureGroup
+EnclosureGroupClientSample is a sample program enables/consume to set a common configuration across the enclosure resources of HP OneView. It invokes APIs of EnclosureGroupClient which is in sdk library to perform GET/PUT/POST/DELETE operations on enclosure group resource.
+
 #### 6.5.1 getEnclosureGroup
 #### 6.5.1.1 getEnclosureGroupById
 #### 6.5.1.2 getEnclosureGroupByName
@@ -798,6 +801,8 @@ LogicalInterconnectGroupClientSample is a sample program, acts as a recipe for r
 [Back to Top](https://github.com/HewlettPackard/oneview-sdk-java/wiki#contents)
 
 ### 6.6 Enclosure
+EnclosureClientSample is a sample program to consume the REST API of c7000 enclosure managed by HP OneView. It invokes APIs of EnclosureClient which is in sdk library to perform GET/PUT/POST/DELETE operations on the enclosure resource.
+
 #### 6.6.1 getEnclosure
 #### 6.6.1.1 getEnclosureById
 #### 6.6.1.2 getEnclosureByName
@@ -809,6 +814,8 @@ LogicalInterconnectGroupClientSample is a sample program, acts as a recipe for r
 [Back to Top](https://github.com/HewlettPackard/oneview-sdk-java/wiki#contents)
 
 ### 6.7 ServerProfile
+ServerProfileClientSample is a sample program to capture or consume the entire server configuration managed by HP OneView. It invokes APIs of ServerProfileClient which is in sdk library to perform GET/PUT/POST/DELETE/COPY operations on server profile resource.
+
 #### 6.7.1 getServerProfile
 #### 6.7.1.1 getServerProfileById
 #### 6.7.1.2 getServerProfileByName
