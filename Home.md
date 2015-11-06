@@ -604,9 +604,39 @@ _To be updated_
 ### 4.1 State change message bus (SCMB)
 ### 4.2 Metrics Streaming message bus (MSMB)
 ## 5. Exceptions and Logging
-_To be updated_
-### 5.1 Exceptions
-### 5.2 Logging  
+
+There are some exceptions that are defined in OneView SDK. These exceptions help us understand why the code fails. And whether the failure is due to the data provided.
+For example, a SDKFileNotFoundException exception is received if input file is required and if this specified file is not provided.
+
+The exceptions defined in SDK are as follows:
+
+* SDKApiVersionMismatchException
+* SDKApplianceNotReachableException
+* SDKBadRequestException
+* SDKCertificateException
+* SDKConflictDueToStateException
+* SDKDuplicateResourceException
+* SDKException
+* SDKFileNotFoundException
+* SDKForbiddenException
+* SDKInternalException
+* SDKInternalServerErrorException
+* SDKInvalidArgumentException
+* SDKMsmbConnectionNotFoundException
+* SDKNoResponseException
+* SDKNoSuchUrlException
+* SDKPreconditionFailedException
+* SDKResourceNotFoundException
+* SdkRuntimeException
+* SDKScmbConnectionNotFoundException
+* SDKServiceUnavailableException
+* SDKSocketException
+* SDKSSLHandshakeException
+* SDKTasksException
+* SDKUnauthorizedException
+* SDKUnsupportedMediaTypeException
+
+ 
 ## 6. Samples
 ### 6.1 Common APIs and Objects
 #### 6.1.1 RestParams
