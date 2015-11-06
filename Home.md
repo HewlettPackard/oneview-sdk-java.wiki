@@ -594,11 +594,11 @@ returns - taskResource, which returns the task status for the process
 [Back to Top](https://github.com/HewlettPackard/oneview-sdk-java/wiki#contents)           
 ## 4. Listening on messages
 OneView SDK has APIs that listen to the SCMB (State Change Message Bus) and MSMB (Metric Streaming Message Bus) messages and notify the consumers.
-<BR>
+<BR><BR>
 Using HP OneView REST APIs, you can obtain certificates to access these two message buses.
 Before you can set up subscription to the messages, you must create and download an AMQP (Advanced Message Queuing Protocol ) client certificate from the appliance using REST APIs. 
 After that you can connect to the message bus using an AMQP client configured for certificate-based authentication and the TLS 1.2 protocol. After connecting to the message bus, you should set up a queue with the queue name empty, and the AMQP generates a unique queue name. Use this queue name to bind your client to exchanges and receive messages.
-<BR>
+<BR><BR>
 HP OneView supports asynchronous messaging to notify subscribers of the changes to the managed resources - both logical and physical – and the changes to metrics on managed resources. 
 For example, you can program applications to receive notifications when new server hardware is added to the managed environment or when the health status of physical resources changes. You can stream power, thermal, and CPU metrics for managed resources. 
 ### 4.1 State change message bus (SCMB)
