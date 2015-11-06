@@ -827,11 +827,53 @@ LogicalInterconnectGroupClientSample is a sample program, acts as a recipe for r
 
 #### 6.4.1 getLogicalInterconnectGroup
 #### 6.4.1.1 getLogicalInterconnectGroupById
+<pre>
+logicalInterconnectGroupDto = logicalInterconnectGroupClient.getLogicalInterconnectGroup(params, resourceId);
+</pre>
 #### 6.4.1.2 getLogicalInterconnectGroupByName
+<pre>
+logicalInterconnectGroupDto = logicalInterconnectGroupClient.getLogicalInterconnectGroupByName(params, resourceName);
+</pre>
 #### 6.4.2 getAllLogicalInterconnectGroups
+<pre>
+logicalInterconnectGroupCollectionDto = logicalInterconnectGroupClient.getAllLogicalInterconnectGroups(params);
+</pre>
 #### 6.4.3 createLogicalInterconnectGroups
+<pre>
+// OneView credentials 
+params = HPOneViewCredential.createCredentials(); 
+ 
+// create logicalInterconnectGroup request body 
+final LogicalInterconnectGroups logicalInterconnectGroupDto = buildTestLogicalInterconnectGroup(); 
+/** 
+* then make sdk service call to get resource aSync parameter 
+* indicates sync vs async useJsonRequest parameter indicates 
+* whether json input request present or not 
+*/ 
+taskResourceV2 = logicalInterconnectGroupClient.createLogicalInterconnectGroup(params, logicalInterconnectGroupDto, false, false); 
+
+</pre>
 #### 6.4.4 updateAllLogicalInterconnectGroups
+<pre>
+// OneView credentials 
+params = HPOneViewCredential.createCredentials(); 
+ 
+// get resource Id using resource name 
+logicalInterconnectGroups = logicalInterconnectGroupClient.getLogicalInterconnectGroupByName(params, resourceName); 
+// create uplinksetDto request body 
+final List<UplinkSet> uplinkSetDto = buildUplinkSetGroupDto(); 
+/** 
+* then make sdk service call to get resource aSync parameter 
+* indicates sync vs async useJsonRequest parameter indicates 
+* whether json input request present or not 
+*/ 
+taskResourceV2 = logicalInterconnectGroupClient.updateLogicalInterconnectGroup(params, resourceId, uplinkSetDto, false, false); 
+
+</pre>
 #### 6.4.5 deleteAllLogicalInterconnectGroups
+<pre>
+taskResourceV2 = logicalInterconnectGroupClient.deleteLogicalInterconnectGroup(params, resourceId, false);
+</pre>
 
 [Back to Top](https://github.com/HewlettPackard/oneview-sdk-java/wiki#contents)
 
@@ -839,12 +881,53 @@ LogicalInterconnectGroupClientSample is a sample program, acts as a recipe for r
 EnclosureGroupClientSample is a sample program enables/consume to set a common configuration across the enclosure resources of HP OneView. It invokes APIs of EnclosureGroupClient which is in sdk library to perform GET/PUT/POST/DELETE operations on enclosure group resource.
 
 #### 6.5.1 getEnclosureGroup
+
 #### 6.5.1.1 getEnclosureGroupById
+<pre>
+enclosureGroupDto = enclosureGroupClient.getEnclosureGroup(params, resourceId);
+</pre>
 #### 6.5.1.2 getEnclosureGroupByName
+<pre>
+enclosureGroupDto = enclosureGroupClient.getEnclosureGroupByName(params, resourceName);
+</pre>
 #### 6.5.2 getAllEnclosureGroup
+<pre>
+enclosureGroupCollectionDto = enclosureGroupClient.getAllEnclosureGroups(params);
+</pre>
 #### 6.5.3 createEnclosureGroup
+<pre>
+// OneView credentials 
+params = HPOneViewCredential.createCredentials(); 
+
+// create enclosure group request body 
+final EnclosureGroups enclosureGroupDto = buildTestEnclosureGroupDto(); 
+/** 
+* then make sdk service call to get resource aSync parameter 
+* indicates sync vs async useJsonRequest parameter indicates 
+* whether json input request present or not 
+*/ 
+enclosureGroupReturnDto = enclosureGroupClient.createEnclosureGroup(params, enclosureGroupDto, false); 
+
+</pre>
 #### 6.5.4 updateEnclosureGroup
+<pre>
+// OneView credentials 
+params = HPOneViewCredential.createCredentials(); 
+ 
+// fetch resource Id using resource name 
+enclosureGroupDto = enclosureGroupClient.getEnclosureGroupByName(params, resourceName); 
+/** 
+* then make sdk service call to get resource aSync parameter 
+* indicates sync vs async useJsonRequest parameter indicates 
+* whether json input request present or not 
+*/ 
+enclosureGroupReturnDto = enclosureGroupClient.updateEnclosureGroup(params, resourceId, enclosureGroupDto, false); 
+
+</pre>
 #### 6.5.5 deleteEnclosureGroup
+<pre>
+deleteMsg = enclosureGroupClient.deleteEnclosureGroup(params, resourceId);
+</pre>
 
 [Back to Top](https://github.com/HewlettPackard/oneview-sdk-java/wiki#contents)
 
@@ -853,11 +936,24 @@ EnclosureClientSample is a sample program to consume the REST API of c7000 enclo
 
 #### 6.6.1 getEnclosure
 #### 6.6.1.1 getEnclosureById
+<pre>
+
+</pre>
 #### 6.6.1.2 getEnclosureByName
+<pre>
+</pre>
 #### 6.6.2 getAllEnclosure
+<pre>
+</pre>
 #### 6.6.3 createEnclosure
+<pre>
+</pre>
 #### 6.6.4 updateEnclosure
+<pre>
+</pre>
 #### 6.6.5 deleteEnclosure
+<pre>
+</pre>
 
 [Back to Top](https://github.com/HewlettPackard/oneview-sdk-java/wiki#contents)
 
