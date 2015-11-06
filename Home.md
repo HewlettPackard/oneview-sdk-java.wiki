@@ -41,14 +41,11 @@
         * 3.6.5 [deleteServerProfile](https://github.com/HewlettPackard/oneview-sdk-java/wiki#365-deleteserverprofile)                     
 * 4. [Listening on messages](https://github.com/HewlettPackard/oneview-sdk-java/wiki#4-listening-on-messages)
     * 4.1 [State change message bus (SCMB)](https://github.com/HewlettPackard/oneview-sdk-java/wiki#41-state-change-message-bus-scmb)
-        * 4.1.1 TODO
     * 4.2 [Metrics Streaming message bus (MSMB)](https://github.com/HewlettPackard/oneview-sdk-java/wiki#42-metrics-streaming-message-bus-msmb)
-        * 4.2.1 TODO
 * 5. [Exceptions and Logging](https://github.com/HewlettPackard/oneview-sdk-java/wiki#5-exceptions-and-logging)
 * 6. [Samples](https://github.com/HewlettPackard/oneview-sdk-java/wiki#6-samples)
     * 6.1 [Common APIs and Objects](https://github.com/HewlettPackard/oneview-sdk-java/wiki#61-common-apis-and-objects)
         * 6.1.1 [RestParams](https://github.com/HewlettPackard/oneview-sdk-java/wiki#611-restparams)
-        * 6.1.2 TODO
     * 6.2 [Network](https://github.com/HewlettPackard/oneview-sdk-java/wiki#62-network)
         * 6.2.1 [getNetwork](https://github.com/HewlettPackard/oneview-sdk-java/wiki#621-getnetwork)
         * 6.2.1.1 [getNetworkById](https://github.com/HewlettPackard/oneview-sdk-java/wiki#6211-getnetworkbyid)
@@ -596,8 +593,31 @@ returns - taskResource, which returns the task status for the process
 </pre>
 [Back to Top](https://github.com/HewlettPackard/oneview-sdk-java/wiki#contents)           
 ## 4. Listening on messages
-_To be updated_
+OneView SDK has APIs that listen to the SCMB (State Change Message Bus) and MSMB (Metric Streaming Message Bus) messages and notify the consumers.
+Using HP OneView REST APIs, you can obtain certificates to access these two message buses.
+Before you can set up subscription to the messages, you must create and download an AMQP (Advanced Message Queuing Protocol ) client certificate from the appliance using REST APIs. 
+After that you can connect to the message bus using an AMQP client configured for certificate-based authentication and the TLS 1.2 protocol. After connecting to the message bus, you should set up a queue with the queue name empty, and the AMQP generates a unique queue name. Use this queue name to bind your client to exchanges and receive messages.
+HP OneView supports asynchronous messaging to notify subscribers of the changes to the managed resources - both logical and physical – and the changes to metrics on managed resources. 
+For example, you can program applications to receive notifications when new server hardware is added to the managed environment or when the health status of physical resources changes. You can stream power, thermal, and CPU metrics for managed resources. 
 ### 4.1 State change message bus (SCMB)
+ScmbConnection is a connection object which maintains connection, state, and channel.
+<pre>
+startScmb 
+                input param: RestParam
+                creates an SCMB connection by fetching the rabbitMQ certificate given the hostname removeScmbConnection
+                input param: RestParams
+                close and remove connection data
+processConsumer
+                input param: RestParams 
+                                                                RoutingKey as string value specifying the type of alert to capture example "scmb.alerts.#"
+                                                                ScmbMessageExecutionQueue
+                creates an scmb process thread that contains the ScmbMessageExecutionQueue, connection details. 
+                The ScmbMessageExecutionQueue has a ScmbAlertsHandler which passes messages to the respective listener. 
+                The interface of Listener is in SDK, the implementation to listener is based on user needs.
+stopScmb
+                input param: RestParams
+                interrupt to stop queue. call to removeScmbConnection to close and remove connection data.
+</pre
 ### 4.2 Metrics Streaming message bus (MSMB)
 ## 5. Exceptions and Logging
 
