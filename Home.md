@@ -630,7 +630,7 @@ There are some exceptions that are defined in OneView SDK. These exceptions help
 For example, a SDKFileNotFoundException exception is received if input file is required and if this specified file is not provided.
 <BR>
 The exceptions defined in SDK are as follows:
-<BR><BR>
+<BR></BR>
 * SDKApiVersionMismatchException
 * SDKApplianceNotReachableException
 * SDKBadRequestException
