@@ -591,7 +591,8 @@ aSync - is the flag input to process request asynchronously or synchronously
 
 returns - taskResource, which returns the task status for the process
 </pre>
-[Back to Top](https://github.com/HewlettPackard/oneview-sdk-java/wiki#contents)           
+[Back to Top](https://github.com/HewlettPackard/oneview-sdk-java/wiki#contents) 
+          
 ## 4. Listening on messages
 OneView SDK has APIs that listen to the SCMB (State Change Message Bus) and MSMB (Metric Streaming Message Bus) messages and notify the consumers.
 <BR><BR>
@@ -601,6 +602,7 @@ After that you can connect to the message bus using an AMQP client configured fo
 <BR><BR>
 HP OneView supports asynchronous messaging to notify subscribers of the changes to the managed resources - both logical and physical – and the changes to metrics on managed resources. 
 For example, you can program applications to receive notifications when new server hardware is added to the managed environment or when the health status of physical resources changes. You can stream power, thermal, and CPU metrics for managed resources. 
+
 ### 4.1 State change message bus (SCMB)
 ScmbConnection is a connection object which maintains connection, state, and channel.
 <pre>
@@ -620,14 +622,15 @@ stopScmb
                 input param: RestParams
                 interrupt to stop queue. call to removeScmbConnection to close and remove connection data.
 </pre
-### 4.2 Metrics Streaming message bus (MSMB)
+
 ## 5. Exceptions and Logging
 
 There are some exceptions that are defined in OneView SDK. These exceptions help us understand why the code fails. And whether the failure is due to the data provided.
+<BR>
 For example, a SDKFileNotFoundException exception is received if input file is required and if this specified file is not provided.
-
+<BR>
 The exceptions defined in SDK are as follows:
-
+<BR><BR>
 * SDKApiVersionMismatchException
 * SDKApplianceNotReachableException
 * SDKBadRequestException
