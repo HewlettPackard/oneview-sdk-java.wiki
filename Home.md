@@ -45,10 +45,6 @@
     * 4.2 [Metrics Streaming message bus (MSMB)](https://github.com/HewlettPackard/oneview-sdk-java/wiki#42-metrics-streaming-message-bus-msmb)
         * 4.2.1 TODO
 * 5. [Exceptions and Logging](https://github.com/HewlettPackard/oneview-sdk-java/wiki#5-exceptions-and-logging)
-    * 5.1 [Exceptions](https://github.com/HewlettPackard/oneview-sdk-java/wiki#51-exceptions)
-        * 5.1.1 TODO
-    * 5.2 [Logging](https://github.com/HewlettPackard/oneview-sdk-java/wiki#52-logging)
-        * 5.2.1 TODO  
 * 6. [Samples](https://github.com/HewlettPackard/oneview-sdk-java/wiki#6-samples)
     * 6.1 [Common APIs and Objects](https://github.com/HewlettPackard/oneview-sdk-java/wiki#61-common-apis-and-objects)
         * 6.1.1 [RestParams](https://github.com/HewlettPackard/oneview-sdk-java/wiki#611-restparams)
