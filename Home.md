@@ -41,7 +41,6 @@
         * 3.6.5 [deleteServerProfile](https://github.com/HewlettPackard/oneview-sdk-java/wiki#365-deleteserverprofile)                     
 * 4. [Listening on messages](https://github.com/HewlettPackard/oneview-sdk-java/wiki#4-listening-on-messages)
     * 4.1 [State change message bus (SCMB)](https://github.com/HewlettPackard/oneview-sdk-java/wiki#41-state-change-message-bus-scmb)
-    * 4.2 [Metrics Streaming message bus (MSMB)](https://github.com/HewlettPackard/oneview-sdk-java/wiki#42-metrics-streaming-message-bus-msmb)
 * 5. [Exceptions and Logging](https://github.com/HewlettPackard/oneview-sdk-java/wiki#5-exceptions-and-logging)
 * 6. [Samples](https://github.com/HewlettPackard/oneview-sdk-java/wiki#6-samples)
     * 6.1 [Common APIs and Objects](https://github.com/HewlettPackard/oneview-sdk-java/wiki#61-common-apis-and-objects)
@@ -627,7 +626,7 @@ stopScmb
 There are some exceptions that are defined in OneView SDK. These exceptions help us understand why the code fails. And whether the failure is due to the data provided.<BR>
 For example, a SDKFileNotFoundException exception is received if input file is required and if this specified file is not provided.<BR>
 The exceptions defined in SDK are as follows:
-<BR><BR>
+<BR>
 * SDKApiVersionMismatchException
 * SDKApplianceNotReachableException
 * SDKBadRequestException
@@ -937,22 +936,50 @@ EnclosureClientSample is a sample program to consume the REST API of c7000 enclo
 #### 6.6.1 getEnclosure
 #### 6.6.1.1 getEnclosureById
 <pre>
-
+enclosureDto = enclosureClient.getEnclosure(params, resourceId);
 </pre>
 #### 6.6.1.2 getEnclosureByName
 <pre>
+enclosureDto = enclosureClient.getEnclosureByName(params, resourceName);
 </pre>
 #### 6.6.2 getAllEnclosure
 <pre>
+enclosureCollectionDto = enclosureClient.getAllEnclosures(params);
 </pre>
 #### 6.6.3 createEnclosure
 <pre>
+// OneView credentials 
+params = HPOneViewCredential.createCredentials(); 
+ 
+// create network request body 
+final AddEnclosureV2 addEnclosureDto = buildTestEnclosureDto(); 
+/** 
+* then make sdk service call to get resource aSync parameter 
+* indicates sync vs async useJsonRequest parameter indicates 
+* whether json input request present or not 
+*/ 
+taskResourceV2 = enclosureClient.createEnclosure(params, addEnclosureDto, false, false); 
+
 </pre>
 #### 6.6.4 updateEnclosure
 <pre>
+// OneView credentials 
+params = HPOneViewCredential.createCredentials(); 
+ 
+// fetch resource Id using resource name 
+enclosureDto = enclosureClient.getEnclosureByName(params, resourceName); 
+enclosureDto.setName(resourceName);
+/** 
+* then make sdk service call to get resource aSync parameter 
+* indicates sync vs async useJsonRequest parameter indicates 
+* whether json input request present or not 
+*/ 
+taskResourceV2 = enclosureClient.updateEnclosure(params, resourceId, enclosureDto, false, false); 
+
 </pre>
 #### 6.6.5 deleteEnclosure
 <pre>
+taskResourceV2 = enclosureClient.deleteEnclosure(params, resourceId, false);
 </pre>
 
 [Back to Top](https://github.com/HewlettPackard/oneview-sdk-java/wiki#contents)
