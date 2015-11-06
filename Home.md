@@ -630,32 +630,34 @@ There are some exceptions that are defined in OneView SDK. These exceptions help
 For example, a SDKFileNotFoundException exception is received if input file is required and if this specified file is not provided.
 <BR>
 The exceptions defined in SDK are as follows:
-<BR></BR>
-* SDKApiVersionMismatchException
-* SDKApplianceNotReachableException
-* SDKBadRequestException
-* SDKCertificateException
-* SDKConflictDueToStateException
-* SDKDuplicateResourceException
-* SDKException
-* SDKFileNotFoundException
-* SDKForbiddenException
-* SDKInternalException
-* SDKInternalServerErrorException
-* SDKInvalidArgumentException
-* SDKMsmbConnectionNotFoundException
-* SDKNoResponseException
-* SDKNoSuchUrlException
-* SDKPreconditionFailedException
-* SDKResourceNotFoundException
-* SdkRuntimeException
-* SDKScmbConnectionNotFoundException
-* SDKServiceUnavailableException
-* SDKSocketException
-* SDKSSLHandshakeException
-* SDKTasksException
-* SDKUnauthorizedException
-* SDKUnsupportedMediaTypeException
+
+SDKApiVersionMismatchException
+SDKApplianceNotReachableException
+SDKBadRequestException
+SDKCertificateException
+SDKConflictDueToStateException
+SDKDuplicateResourceException
+SDKException
+SDKFileNotFoundException
+SDKForbiddenException
+SDKInternalException
+SDKInternalServerErrorException
+SDKInvalidArgumentException
+SDKMsmbConnectionNotFoundException
+SDKNoResponseException
+SDKNoSuchUrlException
+SDKPreconditionFailedException
+SDKResourceNotFoundException
+SdkRuntimeException
+SDKScmbConnectionNotFoundException
+SDKServiceUnavailableException
+SDKSocketException
+SDKSSLHandshakeException
+SDKTasksException
+SDKUnauthorizedException
+SDKUnsupportedMediaTypeException
+
+
 
 ## 6. Samples
 ### 6.1 Common APIs and Objects
