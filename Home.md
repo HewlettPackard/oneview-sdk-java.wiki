@@ -622,42 +622,36 @@ stopScmb
                 input param: RestParams
                 //interrupt to stop queue. call to removeScmbConnection to close and remove connection data.
 </pre
-
 ## 5. Exceptions and Logging
-
 There are some exceptions that are defined in OneView SDK. These exceptions help us understand why the code fails. And whether the failure is due to the data provided.
-<BR>
 For example, a SDKFileNotFoundException exception is received if input file is required and if this specified file is not provided.
-<BR>
 The exceptions defined in SDK are as follows:
 
-SDKApiVersionMismatchException
-SDKApplianceNotReachableException
-SDKBadRequestException
-SDKCertificateException
-SDKConflictDueToStateException
-SDKDuplicateResourceException
-SDKException
-SDKFileNotFoundException
-SDKForbiddenException
-SDKInternalException
-SDKInternalServerErrorException
-SDKInvalidArgumentException
-SDKMsmbConnectionNotFoundException
-SDKNoResponseException
-SDKNoSuchUrlException
-SDKPreconditionFailedException
-SDKResourceNotFoundException
-SdkRuntimeException
-SDKScmbConnectionNotFoundException
-SDKServiceUnavailableException
-SDKSocketException
-SDKSSLHandshakeException
-SDKTasksException
-SDKUnauthorizedException
-SDKUnsupportedMediaTypeException
-
-
+* SDKApiVersionMismatchException
+* SDKApplianceNotReachableException
+* SDKBadRequestException
+* SDKCertificateException
+* SDKConflictDueToStateException
+* SDKDuplicateResourceException
+* SDKException
+* SDKFileNotFoundException
+* SDKForbiddenException
+* SDKInternalException
+* SDKInternalServerErrorException
+* SDKInvalidArgumentException
+* SDKMsmbConnectionNotFoundException
+* SDKNoResponseException
+* SDKNoSuchUrlException
+* SDKPreconditionFailedException
+* SDKResourceNotFoundException
+* SdkRuntimeException
+* SDKScmbConnectionNotFoundException
+* SDKServiceUnavailableException
+* SDKSocketException
+* SDKSSLHandshakeException
+* SDKTasksException
+* SDKUnauthorizedException
+* SDKUnsupportedMediaTypeException
 
 ## 6. Samples
 ### 6.1 Common APIs and Objects
