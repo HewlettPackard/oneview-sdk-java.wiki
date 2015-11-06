@@ -866,10 +866,54 @@ ServerProfileClientSample is a sample program to capture or consume the entire s
 
 #### 6.7.1 getServerProfile
 #### 6.7.1.1 getServerProfileById
+<pre>
+serverProfileDto = serverProfileClient.getServerProfile(params, resourceId);
+</pre>
 #### 6.7.1.2 getServerProfileByName
+<pre>
+serverProfileDto = serverProfileClient.getServerProfileByName(params, templateName);
+</pre>
 #### 6.7.2 getAllServerProfile
-#### 6.7.3 createServerProfile
-#### 6.7.4 updateServerProfile
-#### 6.7.5 deleteServerProfile
+<pre>
+// OneView credentials 
+params = HPOneViewCredential.createCredentials(); 
 
+// then make sdk service call to get resource 
+serverProfileCollectionDto = serverProfileClient.getAllServerProfile(params); 
+</pre>
+#### 6.7.3 createServerProfile
+<pre>
+// OneView credentials 
+params = HPOneViewCredential.createCredentials(); 
+ 
+// create serverProfile request body 
+final ServerProfile serverProfileDto = buildTestServerProfileDto(params); 
+/** 
+* then make sdk service call to get resource aSync parameter 
+* indicates sync vs async useJsonRequest parameter indicates 
+* whether json input request present or not 
+*/ 
+taskResourceV2 = serverProfileClient.createServerProfile(params, serverProfileDto, false, false); 
+</pre>
+#### 6.7.4 updateServerProfile
+<pre>
+// OneView credentials 
+params = HPOneViewCredential.createCredentials(); 
+ 
+// fetch resource Id using resource name 
+serverProfileDto = serverProfileClient.getServerProfileByName(params, templateName); 
+
+serverProfileDto.setName(templateName); 
+
+/** 
+* then make sdk service call to get resource aSync parameter 
+* indicates sync vs async useJsonRequest parameter indicates 
+* whether json input request present or not 
+*/ 
+taskResourceV2 = serverProfileClient.updateServerProfile(params, resourceId, serverProfileDto, false, false);
+</pre>
+#### 6.7.5 deleteServerProfile
+<pre>
+taskResourceV2 = serverProfileClient.deleteServerProfile(params, resourceId, false);
+</pre>
 [Back to Top](https://github.com/HewlettPackard/oneview-sdk-java/wiki#contents)
