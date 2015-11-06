@@ -626,7 +626,7 @@ stopScmb
 There are some exceptions that are defined in OneView SDK. These exceptions help us understand why the code fails. And whether the failure is due to the data provided.
 For example, a SDKFileNotFoundException exception is received if input file is required and if this specified file is not provided.
 The exceptions defined in SDK are as follows:
-
+<pre>
 * SDKApiVersionMismatchException
 * SDKApplianceNotReachableException
 * SDKBadRequestException
@@ -652,7 +652,7 @@ The exceptions defined in SDK are as follows:
 * SDKTasksException
 * SDKUnauthorizedException
 * SDKUnsupportedMediaTypeException
-
+</pre>
 ## 6. Samples
 ### 6.1 Common APIs and Objects
 #### 6.1.1 RestParams
