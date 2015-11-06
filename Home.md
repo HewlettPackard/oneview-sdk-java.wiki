@@ -621,7 +621,7 @@ processConsumer
 stopScmb
                 input param: RestParams
                 //interrupt to stop queue. call to removeScmbConnection to close and remove connection data.
-</pre
+</pre>
 
 ## 5. Exceptions and Logging
 There are some exceptions that are defined in OneView SDK. These exceptions help us understand why the code fails. And whether the failure is due to the data provided.
