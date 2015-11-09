@@ -603,23 +603,44 @@ HP OneView supports asynchronous messaging to notify subscribers of the changes 
 For example, you can program applications to receive notifications when new server hardware is added to the managed environment or when the health status of physical resources changes. You can stream power, thermal, and CPU metrics for managed resources. 
 
 ### 4.1 State change message bus (SCMB)
-ScmbConnection is a connection object which maintains connection, state, and channel.
+
+ScmbConnection Manager is a connection object which maintains connection, state, and channel.
 <pre>
 startScmb 
                 input param: RestParam
-                //creates an SCMB connection by fetching the rabbitMQ certificate given the hostname removeScmbConnection
+                creates an SCMB connection by fetching the rabbitMQ certificate given the hostname removeScmbConnection
                 input param: RestParams
-                //close and remove connection data
+                close and remove connection data
 processConsumer
                 input param: RestParams 
-                                                                //RoutingKey as string value specifying the type of alert to capture example "scmb.alerts.#"
+                                                                RoutingKey as string value specifying the type of alert to capture example "scmb.alerts.#"
                                                                 ScmbMessageExecutionQueue
-                //creates an scmb process thread that contains the ScmbMessageExecutionQueue, connection details. 
-                //The ScmbMessageExecutionQueue has a ScmbAlertsHandler which passes messages to the respective listener. 
-                //The interface of Listener is in SDK, the implementation to listener is based on user needs.
+                creates an scmb process thread that contains the ScmbMessageExecutionQueue, connection details. 
+                The ScmbMessageExecutionQueue has a ScmbAlertsHandler which passes messages to the respective listener. 
+                The interface of Listener is in SDK, the implementation to listener is based on user needs.
 stopScmb
                 input param: RestParams
-                //interrupt to stop queue. call to removeScmbConnection to close and remove connection data.
+                interrupt to stop queue. call to removeScmbConnection to close and remove connection data.
+</pre>
+
+### 4.2 Metric Streaming Message Bus (MSMB)
+MsmbConnection Manager is a connection object which notifies the user about the metrics of the managed resources.
+<pre>
+startMsmb 
+                input param: RestParam
+                creates the MSMB connection by fetching the rabbitMQ certificate given the hostname removeMsmbConnection
+                input param: RestParams
+                close and remove connection data
+processConsumer
+                input param: RestParams 
+                                                                RoutingKey as string value specifying the type of alert to capture example "msmb.alerts.#"
+                                                                MsmbMessageExecutionQueue
+                creates an msmb process thread that contains the MsmbMessageExecutionQueue, connection details. 
+                The MsmbMessageExecutionQueue has the MsmbAlertsHandler which passes messages to the respective listener. 
+                The interface of Listener is in SDK, the implementation to listener is based on user needs.
+stopMsmb
+                input param: RestParams
+                interrupt to stop queue. call to removeMsmbConnection to close and remove connection data.
 </pre>
 
 ## 5. Exceptions and Logging
