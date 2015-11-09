@@ -645,6 +645,7 @@ stopMsmb
 </pre>
 
 ## 5. Exceptions and Logging
+### 5.1 Exceptions
 There are some exceptions that are defined in OneView SDK. These exceptions help us understand why the code fails. And whether the failure is due to the data provided.<BR>
 For example, a SDKFileNotFoundException exception is received if input file is required and if this specified file is not provided.<BR>
 The exceptions defined in SDK are as follows:
@@ -675,6 +676,8 @@ The exceptions defined in SDK are as follows:
 * SDKUnauthorizedException
 * SDKUnsupportedMediaTypeException
 
+### 5.2 Logging
+Logging is the process of writing log messages during the execution of a program to a central place. This logging allows you to report and persist error and warning messages and info messages (e.g., runtime statistics) so that the messages can later be retrieved and analyzed.
 
 ## 6. Samples
 ### 6.1 Common APIs and Objects
