@@ -169,6 +169,7 @@ Jdk 1.7 to compile and run SDK APIs OpenSSL and Maven.
 
 [Back to Top](https://github.com/HewlettPackard/oneview-sdk-java/wiki#contents)
 ## 3. SDK API Reference
+
 ###  3.1 Network
 The "Network.java" is a data transfer object (DTO) that contains the information used to represent a vlan in the system. It is passed to the add/update network REST api, and the add/update network through java client api.
 The "NetworkClient.java" is an interface which exposes the list of java APIs for accessing Network REST Resource. The following is a list of APIs for the user.
@@ -798,10 +799,6 @@ networkSetCollectionDto - is list of Network Set DTO
 </pre>
 
 #### 6.3.3 createNetworkSet
-OneView credentials: 
-<pre>
-params = HPOneViewCredential.createCredentials(); 
-</pre> 
 Create network set request body: 
 <pre>
 final NetworkSets networkSetDto = resourceDtoUtils.buildNetworkSetDto(params, resourceName, networkNames); 
@@ -854,19 +851,19 @@ LogicalInterconnectGroupClientSample is a sample program, acts as a recipe for r
 <pre>
 logicalInterconnectGroupDto = logicalInterconnectGroupClient.getLogicalInterconnectGroup(params, resourceId);
 </pre>
+
 #### 6.4.1.2 getLogicalInterconnectGroupByName
 <pre>
 logicalInterconnectGroupDto = logicalInterconnectGroupClient.getLogicalInterconnectGroupByName(params, resourceName);
 </pre>
+
 #### 6.4.2 getAllLogicalInterconnectGroups
 <pre>
 logicalInterconnectGroupCollectionDto = logicalInterconnectGroupClient.getAllLogicalInterconnectGroups(params);
 </pre>
+
 #### 6.4.3 createLogicalInterconnectGroups
 <pre>
-// OneView credentials 
-params = HPOneViewCredential.createCredentials(); 
- 
 // create logicalInterconnectGroup request body 
 final LogicalInterconnectGroups logicalInterconnectGroupDto = buildTestLogicalInterconnectGroup(); 
 /** 
@@ -877,11 +874,9 @@ final LogicalInterconnectGroups logicalInterconnectGroupDto = buildTestLogicalIn
 taskResourceV2 = logicalInterconnectGroupClient.createLogicalInterconnectGroup(params, logicalInterconnectGroupDto, false, false); 
 
 </pre>
+
 #### 6.4.4 updateAllLogicalInterconnectGroups
 <pre>
-// OneView credentials 
-params = HPOneViewCredential.createCredentials(); 
- 
 // get resource Id using resource name 
 logicalInterconnectGroups = logicalInterconnectGroupClient.getLogicalInterconnectGroupByName(params, resourceName); 
 // create uplinksetDto request body 
@@ -963,19 +958,19 @@ EnclosureClientSample is a sample program to consume the REST API of c7000 enclo
 <pre>
 enclosureDto = enclosureClient.getEnclosure(params, resourceId);
 </pre>
+
 #### 6.6.1.2 getEnclosureByName
 <pre>
 enclosureDto = enclosureClient.getEnclosureByName(params, resourceName);
 </pre>
+
 #### 6.6.2 getAllEnclosure
 <pre>
 enclosureCollectionDto = enclosureClient.getAllEnclosures(params);
 </pre>
+
 #### 6.6.3 createEnclosure
 <pre>
-// OneView credentials 
-params = HPOneViewCredential.createCredentials(); 
- 
 // create network request body 
 final AddEnclosureV2 addEnclosureDto = buildTestEnclosureDto(); 
 /** 
@@ -988,9 +983,6 @@ taskResourceV2 = enclosureClient.createEnclosure(params, addEnclosureDto, false,
 </pre>
 #### 6.6.4 updateEnclosure
 <pre>
-// OneView credentials 
-params = HPOneViewCredential.createCredentials(); 
- 
 // fetch resource Id using resource name 
 enclosureDto = enclosureClient.getEnclosureByName(params, resourceName); 
 enclosureDto.setName(resourceName);
@@ -1010,9 +1002,10 @@ taskResourceV2 = enclosureClient.deleteEnclosure(params, resourceId, false);
 [Back to Top](https://github.com/HewlettPackard/oneview-sdk-java/wiki#contents)
 
 ### 6.7 ServerProfile
-ServerProfileClientSample is a sample program to capture or consume the entire server configuration managed by HP OneView. It invokes APIs of ServerProfileClient which is in sdk library to perform GET/PUT/POST/DELETE/COPY operations on server profile resource.
+ServerProfileClientSample is a sample program to capture or consume the entire server configuration managed by HP OneView. It invokes APIs of ServerProfileClient which is present in the SDK library to perform the GET/PUT/POST/DELETE/COPY operations on the server profile resource.
 
 #### 6.7.1 getServerProfile
+You can get the Server Profile using the resource ID or the resource name.
 #### 6.7.1.1 getServerProfileById
 <pre>
 serverProfileDto = serverProfileClient.getServerProfile(params, resourceId);
@@ -1021,6 +1014,7 @@ serverProfileDto = serverProfileClient.getServerProfile(params, resourceId);
 <pre>
 serverProfileDto = serverProfileClient.getServerProfileByName(params, templateName);
 </pre>
+
 #### 6.7.2 getAllServerProfile
 <pre>
 // OneView credentials 
@@ -1029,11 +1023,9 @@ params = HPOneViewCredential.createCredentials();
 // then make sdk service call to get resource 
 serverProfileCollectionDto = serverProfileClient.getAllServerProfile(params); 
 </pre>
+
 #### 6.7.3 createServerProfile
 <pre>
-// OneView credentials 
-params = HPOneViewCredential.createCredentials(); 
- 
 // create serverProfile request body 
 final ServerProfile serverProfileDto = buildTestServerProfileDto(params); 
 /** 
@@ -1043,11 +1035,9 @@ final ServerProfile serverProfileDto = buildTestServerProfileDto(params);
 */ 
 taskResourceV2 = serverProfileClient.createServerProfile(params, serverProfileDto, false, false); 
 </pre>
+
 #### 6.7.4 updateServerProfile
 <pre>
-// OneView credentials 
-params = HPOneViewCredential.createCredentials(); 
- 
 // fetch resource Id using resource name 
 serverProfileDto = serverProfileClient.getServerProfileByName(params, templateName); 
 
@@ -1064,4 +1054,5 @@ taskResourceV2 = serverProfileClient.updateServerProfile(params, resourceId, ser
 <pre>
 taskResourceV2 = serverProfileClient.deleteServerProfile(params, resourceId, false);
 </pre>
+
 [Back to Top](https://github.com/HewlettPackard/oneview-sdk-java/wiki#contents)
