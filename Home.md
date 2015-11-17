@@ -169,6 +169,17 @@ Jdk 1.7 to compile and run SDK APIs OpenSSL and Maven.
 
 [Back to Top](https://github.com/HewlettPackard/oneview-sdk-java/wiki#contents)
 ## 3. SDK API Reference
+Connecting to OneView:
+The following code generates a  connection to HP OneView using SSL certificate-based authentication.
+It fetches and validates the version.
+It validates the user and gets the sessionId for the established session.
+The sessionId fetched is then updated to the RestParam object containing other connection details and returned.
+
+<pre>
+// OneView credentials 
+params = HPOneViewCredential.createCredentials();
+</pre>
+The RestParam Object obtained(params) can be further used while making calls to HPOneView appliance.
 
 ###  3.1 Network
 The "Network.java" is a data transfer object (DTO) that contains the information used to represent a vlan in the system. It is passed to the add/update network REST api, and the add/update network through java client api.
