@@ -96,13 +96,13 @@
         * 6.7.5 [deleteServerProfile ](https://github.com/HewlettPackard/oneview-sdk-java/wiki#675-deleteserverprofile)   
 
 ## 1. Overview
-HP OneView is a fresh approach to converged infrastructure management, inspired by the way you expect to work, with a single integrated view of your IT infrastructure.
+HPE OneView is a fresh approach to converged infrastructure management, inspired by the way you expect to work, with a single integrated view of your IT infrastructure.
 
 ##### Java SDK for HP OneView:
 
-The Java SDK for HP OneView enables Java developers to easily build integration and scalable solutions with HP OneView. The SDK provides client APIs to consume OneView REST APIs.
+The Java SDK for HPE OneView enables Java developers to easily build integration and scalable solutions with HPE OneView. The SDK provides client APIs to consume OneView REST APIs.
 
-This version of SDK is built against HP OneView v1.20.
+This version of SDK is built against HPE OneView v1.20.
 
 ##### Features:
 
@@ -110,7 +110,7 @@ In summary, this version of SDK covers the following three features:
 
 ##### 1.REST API:
 
-The most commonly used REST APIs of OneView are covered in this version of SDK. Resources like Network, Network Set, Logical Interconnect Group, Enclosure Group, Enclosure, Storage System, Storage Pool, Storage Volume Template, Storage Volumes, Server Profiles, and Firmware are part of SDK. Additionally, get calls for Logical Interconnect, Uplink Sets, Interconnects, and Server Hardware are included.
+The most commonly used REST APIs of OneView are covered in this version of SDK. Resources like Network, Network Set, Logical Interconnect Group, Enclosure Group, Enclosure, Storage System, Storage Pool, Storage Volume Template, Storage Volumes, Server Profiles, and Firmware are part of the SDK. Additionally, get calls for Logical Interconnect, Uplink Sets, Interconnects, and Server Hardware are included.
 
 ##### 2.Listening on SCMB messages and metrics data:
 
@@ -118,17 +118,17 @@ SDK has APIs to listen on SCMB (State Change Message Bus) and MSMB (Metric Servi
 
 ##### 3.Sample programs:
 
-To get started quickly, this SDK is bundled with sample programs under maven "samples" project. Users can leverage a majority of the code in the sample programs, to start using the SDK. The SDK includes sample programs for resources like Network, Network Set, Logical Interconnect Group, Enclosure Group, Enclosure, Storage System, Storage Pool, Storage Volume Template, Storage Volumes, Server Profiles, firmware, SCMB, and MSMB modules.
+To get started quickly, this SDK is bundled with sample programs under the "samples" Maven project. Users can leverage a majority of the code in the sample programs, to start using the SDK. The SDK includes sample programs for resources like Network, Network Set, Logical Interconnect Group, Enclosure Group, Enclosure, Storage System, Storage Pool, Storage Volume Template, Storage Volumes, Server Profiles, firmware, SCMB, and MSMB modules.
 
 ##### Release Name:
 
-SDK is packaged as maven project "oneview-sdk-java-lib" and delivered. The maven "samples" project contains SDK samples.
+SDK is packaged as Maven project "oneview-sdk-java-lib" and delivered. The "samples" Maven project contains SDK samples.
 
 [Back to Top](https://github.com/HewlettPackard/oneview-sdk-java/wiki#contents)
 ## 2. Getting Started
 ##### Software Requirement:
 
-Jdk 1.7 to compile and run SDK APIs OpenSSL and Maven.
+JDK 1.7 to compile and run SDK APIs, OpenSSL, and Maven.
 
 ##### Steps to generate keystore and truststore:
 <pre>
@@ -170,7 +170,7 @@ Jdk 1.7 to compile and run SDK APIs OpenSSL and Maven.
 [Back to Top](https://github.com/HewlettPackard/oneview-sdk-java/wiki#contents)
 ## 3. SDK API Reference
 Connecting to OneView:
-The following code generates a  connection to HP OneView using SSL certificate-based authentication.
+The following code generates a  connection to HPE OneView using SSL certificate-based authentication.
 It fetches and validates the version.
 It validates the user and gets the sessionId for the established session.
 The sessionId fetched is then updated to the RestParam object containing other connection details and returned.
@@ -182,8 +182,8 @@ params = HPOneViewCredential.createCredentials();
 The RestParam Object obtained(params) can be further used while making calls to HPOneView appliance.
 
 ###  3.1 Network
-The "Network.java" is a data transfer object (DTO) that contains the information used to represent a vlan in the system. It is passed to the add/update network REST api, and the add/update network through java client api.
-The "NetworkClient.java" is an interface which exposes the list of java APIs for accessing Network REST Resource. The following is a list of APIs for the user.
+The "Network.java" is a data transfer object (DTO) that contains the information used to represent a VLAN in the system. It is passed to the add/update network REST API, and the add/update network through Java Client API.
+The "NetworkClient.java" is an interface which exposes the list of Java APIs for accessing Network REST resource. The following is a list of APIs that the user can utilise.
 
 #### 3.1.1 getNetwork
 The API aids in fetching the network details for the specified network resourceId.
@@ -191,84 +191,84 @@ The API aids in fetching the network details for the specified network resourceI
 public Network getNetwork(final RestParams params, final String resourceId);
                                                 
 where, 
-params - is RestParams object containing the connection details
-resourceId  - is the resourceId for Network as seen in HP OneView
+params - is the RestParams object containing the connection details
+resourceId  - is the resource Id for the network as seen in HPE OneView
 
-returns  - networkDto, which is an object containing the Network details
+returns  - networkDto, which is an object containing the network details
 </pre>
 #### 3.1.2 getAllNetworks
-The API aids in fetching the Network details for all the Networks found under the current HP OneView. 
+The API aids in fetching the network details for all the networks found under the current HPE OneView. 
 <pre>
 public NetworkCollection getAllNetworks(final RestParams params);
 
 where,
-params - is RestParams object containing the connection details
+params - is the RestParams object containing the connection details
 
-returns - networkCollectionDto, which is an object containing the collection of Network details
+returns - networkCollectionDto, which is an object containing the collection of network details
 </pre>
 #### 3.1.3 createNetwork
-The API aids in creation of Network when provided with the Network details as Network object or JsonRequest. It can process the request asynchronously or synchronously based on flag input. 
+The API aids in creation of network when provided with the network details as network object or JsonRequest. It can process the request asynchronously or synchronously based on the flag input. 
 
 <pre>
 public TaskResourceV2 createNetwork(final RestParams params, final Network networkDto, final boolean aSync, final boolean useJsonRequest); 
 
 where,
-params - is RestParams object containing the connection details
-networkDto - is an object containing the Network details used to create a Network
-aSync - is the flag input to process request asynchronously or synchronously
-useJsonRequest - JsonRequest body is part of Network Object which takes in a String containing the update to be made, which is converted to Network Object using an adaptor and processed 
+params - is the RestParams object containing the connection details
+networkDto - is an object containing the network details used to create a network
+aSync - is the flag input to process the request asynchronously or synchronously
+useJsonRequest - JsonRequest body is part of network object which takes in a string containing the update to be made, which is converted to network object using an adaptor and processed 
 
-returns - taskResource, which returns the task status for the process
+returns - taskResource, which provides the task status for the process
 </pre>
 #### 3.1.4 updateNetwork
-The API takes an Network object or JsonRequest and updates the existing Network based on resource Id. It can process the request asynchronously or synchronously based on flag input. 
+The API takes an network object or JsonRequest and updates the existing network based on the resource id. It can process the request asynchronously or synchronously based on the flag input. 
 
 <pre>
 public TaskResourceV2 updateNetwork(final RestParams params, final String resourceId, final Network networkDto, final boolean aSync, final boolean useJsonRequest); 
 
 where,
-params - is RestParams object containing the connection details
-resourceId  - is the resourceId for Network as seen in HP OneView
-networkDto - is an object containing the Network details used to update a Network
-aSync - is the flag input to process request asynchronously or synchronously
-useJsonRequest - JsonRequest body is part of Network Object which takes in a String containing the update to be made, which is converted to Network Object using an adaptor and processed 
+params - is the RestParams object containing the connection details
+resourceId  - is the resource Id for the network as seen in HPE OneView
+networkDto - is an object containing the network details used to update a network
+aSync - is the flag input to process the request asynchronously or synchronously
+useJsonRequest - JsonRequest body is part of the network Object which takes in a string containing the update to be made, which is converted to network object using an adaptor and processed 
 
-returns - taskResource, which returns the task status for the process
+returns - taskResource, which provides the task status for the process
 </pre>
 
 #### 3.1.5 deleteNetwork
-The API aids in deleting a Network for the specified Network resourceId. It can process the request asynchronously or synchronously based on flag input. 
+The API aids in deleting a network for the specified network resource id. It can process the request asynchronously or synchronously based on the flag input. 
 
 <pre> 
 public TaskResourceV2 deleteNetwork(final RestParams params, final String resourceId, final boolean aSync); 
 
 where,
-params - is RestParams object containing the connection details
-resourceId  - is the resourceId for Network as seen in HP OneView
-aSync - is the flag input to process request asynchronously or synchronously
+params - is the RestParams object containing the connection details
+resourceId  - is the resource Id for network as seen in HPE OneView
+aSync - is the flag input to process the request asynchronously or synchronously
 
-returns - taskResource, which returns the task status for the process
+returns - taskResource, which provides the task status for the process
 </pre>
 [Back to Top](https://github.com/HewlettPackard/oneview-sdk-java/wiki#contents)
 ### 3.2 NetworkSet
-"NetworkSet.java" is a data transfer object (DTO) that contains the information used to represent a collection of network that represents a network set in the system. It is passed in to the add/update networkSet REST api, and the add/update networkSet through the java client api. 
+"NetworkSet.java" is a data transfer object (DTO) that contains the information used to represent a collection of network that represents a network set in the system. It is passed in to the add/update networkSet REST API, and the add/update networkSet through the Java Client API. 
 
 
 #### 3.2.1 getNetworkSets
-The API aids in fetching the NetworkSets details for the specified NetworkSets resourceId. 
+The API aids in fetching the NetworkSet details for the specified NetworkSet resource ids. 
 
 <pre>
 public NetworkSets getNetworkSets(final RestParams params, final String resourceId);
 
 where,
-params - is RestParams object containing the connection details
-resourceId - is the resourceId for NetworkSet as seen in HP OneView
+params - is the RestParams object containing the connection details
+resourceId - is the resource Id for NetworkSet as seen in HPE OneView
 
 returns - networkSetDto, which is an object containing the NetworkSet details.
 </pre>
 
 #### 3.2.2 getAllNetworkSets
-The API aids in fetching the NetworkSet details for all the NetworkSets found under the current HP OneView. 
+The API aids in fetching the NetworkSet details for all the NetworkSets found under the current HPE OneView. 
 
 <pre>
 public NetworkSetCollection getAllNetworkSets(final RestParams params);
@@ -302,7 +302,7 @@ public TaskResourceV2 updateNetworkSet(final RestParams params, final String res
 
 where,
 params - is RestParams object containing the connection details
-resourceId - is the resourceId for NetworkSet as seen in HP OneView
+resourceId - is the resourceId for NetworkSet as seen in HPE OneView
 networkSetDto - is a object containing the NetworkSet details, used to update a NetworkSet
 aSync - is the flag input to process request asynchronously or synchronously
 useJsonRequest - the JsonRequest body is part of NetworkSet Object which takes in a String containing the update to be made, which is converted to NetworkSet Object using adaptor and processed.
@@ -318,7 +318,7 @@ public TaskResourceV2 deleteNetworkSet(final RestParams params, final String res
 
 where,
 params - is RestParams object containing the connection details
-resourceId - is the resourceId for NetworkSet as seen in HP OneView
+resourceId - is the resourceId for NetworkSet as seen in HPE OneView
 aSync - is the flag input to process request asynchronously or synchronously
 
 returns - taskResource, which returns the task status for the process
@@ -335,13 +335,13 @@ The API aids in fetching the LogicalInterconnectGroups details for the specified
 
 where,
 params - is RestParams object containing the connection details
-resourceId - The resourceId for LogicalInterconnectGroups as seen in HP OneView
+resourceId - The resourceId for LogicalInterconnectGroups as seen in HPE OneView
 
 returns - logicalInterconnectGroupsDto, which is a object containing the LogicalInterconnectGroups details
 </pre>
 
 #### 3.3.2 getAllLogicalInterconnectGroup
-The API aids in fetching the LogicalInterconnects details for all the LogicalInterconnectGroups found under the current HP OneView. 
+The API aids in fetching the LogicalInterconnects details for all the LogicalInterconnectGroups found under the current HPE OneView. 
 
 <pre>
 public LogicalInterconnectGroupCollectionV2 getAllLogicalInterconnectGroups(final RestParams params);
@@ -375,7 +375,7 @@ public TaskResourceV2 updateLogicalInterconnectGroup(final RestParams params, fi
 
 where,
 params - is RestParams object containing the connection details
-resourceId - The resourceId for LogicalInterconnectGroups as seen in HP OneView
+resourceId - The resourceId for LogicalInterconnectGroups as seen in HPE OneView
 uplinkSetDto - is an object containing the UplinkSet details. It is used to update a LogicalInterconnectGroups 
 aSync - Flag input to process request asynchronously or synchronously
 useJsonRequest - the JsonRequest body is part of LogicalInterconnectGroups object which takes in a String containing the update to be made, which is converted to LogicalInterconnectGroups object using adaptor and processed
@@ -391,7 +391,7 @@ public TaskResourceV2 deleteLogicalInterconnectGroup(final RestParams params, fi
 
 where,
 params - is RestParams object containing the connection details
-resourceId - The resourceId for LogicalInterconnectGroups as seen in HP OneView
+resourceId - The resourceId for LogicalInterconnectGroups as seen in HPE OneView
 aSync - Flag input to process request asynchronously or synchronously
 
 returns - taskResource which returns the task status for the process
@@ -408,13 +408,13 @@ public EnclosureGroups getEnclosureGroup(final RestParams params, final String r
 
 where,
 params - is RestParams object containing the connection details
-resourceId - is the resourceId for Enclosure group as seen in HP OneView
+resourceId - is the resourceId for Enclosure group as seen in HPE OneView
 
 returns - enclosureGroupsDto, which is a object containing the enclosure group details
 </pre>
 
 #### 3.4.2 getAllEnclosureGroups
-The API aids in fetching the Enclosure group details for all Enclosure groups registered under current HP OneView .
+The API aids in fetching the Enclosure group details for all Enclosure groups registered under current HPE OneView .
 
 <pre>
 public EnclosureGroupCollectionV2 getAllEnclosureGroups(final RestParams params);
@@ -447,7 +447,7 @@ public EnclosureGroups updateEnclosureGroup(final RestParams params, final Strin
 
 where,
 params - is RestParams object containing the connection details
-resourceId - is the resourceId for enclosure group as seen in HP OneView
+resourceId - is the resourceId for enclosure group as seen in HPE OneView
 enclosureGroup - is an object containing the update to be made to existing EnclosureGroup pointed to by the above mentioned resourceId
 useJsonRequest - the JsonRequest body is part of EnclosureGroup Object which takes in a String containing the update to be made, which is converted to EnclosureGroup Object using adaptor and processed
 
@@ -462,7 +462,7 @@ public String deleteEnclosureGroup(final RestParams params, final String resourc
 
 where,
 params - is RestParams object containing the connection details
-resourceId - is the resourceId for enclosure group as seen in HP OneView
+resourceId - is the resourceId for enclosure group as seen in HPE OneView
 
 returns - an empty string on successful deletion or else an error message
 </pre>
@@ -478,12 +478,12 @@ public Enclosures getEnclosure(final RestParams params, final String resourceId)
 
 where,
 params - is RestParams object containing the connection details
-resourceId - is the resourceId for Enclosure as seen in HP OneView
+resourceId - is the resourceId for Enclosure as seen in HPE OneView
 
 returns - enclosuresDto, which is an object containing the enclosure details 
 </pre>
 #### 3.5.2 getAllEnclosures
-The API aids in fetching the Enclosure details for all Enclosure registered under current HP OneView .
+The API aids in fetching the Enclosure details for all Enclosure registered under current HPE OneView .
 
 <pre>
 public EnclosureCollectionV2 getAllEnclosures(final RestParams params);
@@ -515,7 +515,7 @@ public TaskResourceV2 updateEnclosure(final RestParams params, final String reso
 
 where,
 params - is RestParams object containing the connection details
-resourceId - is the resourceId for enclosure as seen in HP OneView
+resourceId - is the resourceId for enclosure as seen in HPE OneView
 enclosureDto - is an object that contains the update to be made to existing Enclosure pointed to by the above mentioned resourceId 
 aSync - is the flag input to process request asynchronously or synchronously
 useJsonRequest - the JsonRequest body is part of Enclosure object which takes in a String containing the update to be made, which is converted to Enclosure object using adaptor and processed
@@ -530,7 +530,7 @@ public TaskResourceV2 deleteEnclosure(final RestParams params, final String reso
 
 where,
 params - is RestParams object containing the connection details
-resourceId - is the resourceId for enclosure as seen in HP OneView
+resourceId - is the resourceId for enclosure as seen in HPE OneView
 aSync - is the flag input to process request asynchronously or synchronously
 
 returns - taskResource, which returns the task status for the process
@@ -551,7 +551,7 @@ params - is RestParams object containing the connection details
 returns - serverProfileDto, which is an object containing the ServerProfile details
 </pre>
 #### 3.6.2 getAllServerProfile
-The API aids in fetching the ServerProfileCollection details for all the ServerProfileCollection found under the current HP OneView. 
+The API aids in fetching the ServerProfileCollection details for all the ServerProfileCollection found under the current HPE OneView. 
 
 <pre>
 public ServerProfileCollection getAllServerProfile(final RestParams params);
@@ -583,7 +583,7 @@ public TaskResourceV2 updateServerProfile(final RestParams params, final String 
 
 where,
 params - is RestParams object containing the connection details
-resourceId - is the resourceId for ServerProfile as seen in HP OneView
+resourceId - is the resourceId for ServerProfile as seen in HPE OneView
 serverProfileDto -  is an object containing the ServerProfile details, used to create a ServerProfile
 aSync - is the flag input to process request asynchronously or synchronously
 useJsonRequest - the JsonRequest body is part of ServerProfile Object which takes in a String containing the update to be made, which is converted to ServerProfile Object using adaptor and processed
@@ -598,7 +598,7 @@ public TaskResourceV2 deleteServerProfile(final RestParams params, final String 
 
 where,
 params - is RestParams object containing the connection details
-resourceId - is the resourceId for ServerProfile as seen in HP OneView
+resourceId - is the resourceId for ServerProfile as seen in HPE OneView
 aSync - is the flag input to process request asynchronously or synchronously
 
 returns - taskResource, which returns the task status for the process
@@ -608,11 +608,11 @@ returns - taskResource, which returns the task status for the process
 ## 4. Listening on messages
 OneView SDK has APIs that listen to the SCMB (State Change Message Bus) and MSMB (Metric Streaming Message Bus) messages and notify the consumers.
 <BR><BR>
-Using HP OneView REST APIs, you can obtain certificates to access these two message buses.
+Using HPE OneView REST APIs, you can obtain certificates to access these two message buses.
 Before you can set up subscription to the messages, you must create and download an AMQP (Advanced Message Queuing Protocol ) client certificate from the appliance using REST APIs. 
 After that you can connect to the message bus using an AMQP client configured for certificate-based authentication and the TLS 1.2 protocol. After connecting to the message bus, you should set up a queue with the queue name empty, and the AMQP generates a unique queue name. Use this queue name to bind your client to exchanges and receive messages.
 <BR><BR>
-HP OneView supports asynchronous messaging to notify subscribers of the changes to the managed resources - both logical and physical – and the changes to metrics on managed resources. 
+HPE OneView supports asynchronous messaging to notify subscribers of the changes to the managed resources - both logical and physical – and the changes to metrics on managed resources. 
 For example, you can program applications to receive notifications when new server hardware is added to the managed environment or when the health status of physical resources changes. You can stream power, thermal, and CPU metrics for managed resources. 
 
 ### 4.1 State change message bus (SCMB)
@@ -702,7 +702,7 @@ params = HPOneViewCredential.createCredentials();
 You can see this line of code before invoking any SDK APIs.
 
 ### 6.2 Network
-NetworkClientSample is a sample program to consume ethernet networks resource of HP OneView.
+NetworkClientSample is a sample program to consume ethernet networks resource of HPE OneView.
 It invokes APIs of NetworkClient which is in sdk library to perform GET/PUT/POST/DELETE operations on ethernet networks resource.
 #### 6.2.1 getNetwork
 User can get the Network DTO by using resourceId or name.
@@ -732,15 +732,12 @@ networkCollectionDto - is the list of network DTO
 
 #### 6.2.3 createNetwork
 
-OneView credentials:
-<pre>
-params = HPOneViewCredential.createCredentials();
-</pre> 
 Create network request body:
 <pre>
 final Network networkDto = buildNetworkDto();
 </pre> 
-Then make sdk service call to get resource aSync parameter. Sync vs async useJsonRequest parameter indicates whether json input request is present or not.
+SDK service call to get resource based on aSync and useJsonRequest flag, where aSync decides whether an asynchronous or synchronous call is made. useJsonRequest decides if the input is embedded as JsonString within the sent object.
+
 <pre>
 taskResourceV2 = networkClient.createNetwork(params, networkDto, false, false);
 
@@ -767,7 +764,7 @@ then invoke updateNetwork API by calling:
 taskResourceV2 = networkClient.updateNetwork(params, resourceId, networkDto, false, false);
 </pre>                                                                
 Most asynchronous methods return task resource object to the user. More details about task resource can be
-found in the HP OneView online documentation.
+found in the HPE OneView online documentation.
 SDK will monitor the task resource to check whether update task is completed or not.
 User then can make GET call to retrieve the updated Network resource.
 
@@ -782,10 +779,10 @@ resourceId - is the network resource ID
 [Back to Top](https://github.com/HewlettPackard/oneview-sdk-java/wiki#contents)
 
 ### 6.3 NetworkSet
-NetworkSetClientSample is a sample program to consume a consolidated set of ethernet network resource of HP OneView. It invokes APIs of NetworkSetClient which is in sdk library to perform GET/PUT/POST/DELETE operations network set resource.
+NetworkSetClientSample is a sample program to consume a consolidated set of ethernet network resource of HPE OneView. It invokes APIs of NetworkSetClient which is in SDK library to perform GET/PUT/POST/DELETE operations network set resource.
 
 #### 6.3.1 getNetworkSet
-User can get the NetworkSet DTO by using resourceId or name.
+User can get the NetworkSet DTO by using resource Id or name.
 ##### 6.3.1.1 getNetworkSetByID
 <pre>
 networkSetDto = networkSetClient.getNetworkSets(params, resourceId);
@@ -814,12 +811,12 @@ Create network set request body:
 <pre>
 final NetworkSets networkSetDto = resourceDtoUtils.buildNetworkSetDto(params, resourceName, networkNames); 
 </pre>
-Then make sdk service call to get resource aSync parameter, sync vs async useJsonRequest parameter indicates whether json input request is present or not.
+SDK service call to get resource based on aSync and useJsonRequest flag, where aSync decides whether an asynchronous or synchronous call is made. useJsonRequest decides if the input is embedded as JsonString within the sent object.
 <pre>
 taskResourceV2 = networkSetClient.createNetworkSet(params, networkSetDto, false, false); 
 
 where, 
-taskResourceV2 - is TaskResource object. Most of the POST, PUT, and DEL API return TASKResource to user.
+taskResourceV2 - is task resource object. Most of the POST, PUT, and DEL API return TASKResource to user.
 networkSetDto - is the Network Set DTO
 params - is Connection Object
 resourceId - is Network Set resource ID
@@ -840,7 +837,7 @@ then invoke updateNetworkSet API by calling:
 taskResourceV2 = networkSetClient.updateNetworkSet(params, resourceId, networkSetDto, false, false);
 </pre>                                                                
 Most asynchronous methods return task resource object to user. More details about task resource can be
-found the HP OneView online documentation.
+found the HPE OneView online documentation.
 SDK will monitor the task resource to check whether update task is completed or not.
 User then can make GET call to retrieve the updated Network resource.
 
@@ -855,7 +852,7 @@ resourceId - is the network resource id
 [Back to Top](https://github.com/HewlettPackard/oneview-sdk-java/wiki#contents)
 
 ### 6.4 LogicalInterconnectGroup
-LogicalInterconnectGroupClientSample is a sample program, acts as a recipe for representing the available networks, uplink sets, stacking links, and interconnect settings for a set of physical interconnects in a single enclosure of HP OneView to a logical interconnect group. It invokes APIs of LogicalInterconnectGroupClient which is in sdk library to perform GET/PUT/POST/DELETE operations on logical interconnect group resource.
+LogicalInterconnectGroupClientSample is a sample program, acts as a recipe for representing the available networks, uplink sets, stacking links, and interconnect settings for a set of physical interconnects in a single enclosure of HPE OneView to a logical interconnect group. It invokes APIs of LogicalInterconnectGroupClient which is in sdk library to perform GET/PUT/POST/DELETE operations on logical interconnect group resource.
 
 #### 6.4.1 getLogicalInterconnectGroup
 #### 6.4.1.1 getLogicalInterconnectGroupById
@@ -874,14 +871,16 @@ logicalInterconnectGroupCollectionDto = logicalInterconnectGroupClient.getAllLog
 </pre>
 
 #### 6.4.3 createLogicalInterconnectGroups
+create logicalInterconnectGroup request body 
 <pre>
-// create logicalInterconnectGroup request body 
 final LogicalInterconnectGroups logicalInterconnectGroupDto = buildTestLogicalInterconnectGroup(); 
+</pre>
 /** 
 * then make sdk service call to get resource aSync parameter 
 * indicates sync vs async useJsonRequest parameter indicates 
 * whether json input request present or not 
 */ 
+<pre>
 taskResourceV2 = logicalInterconnectGroupClient.createLogicalInterconnectGroup(params, logicalInterconnectGroupDto, false, false); 
 
 </pre>
@@ -908,7 +907,7 @@ taskResourceV2 = logicalInterconnectGroupClient.deleteLogicalInterconnectGroup(p
 [Back to Top](https://github.com/HewlettPackard/oneview-sdk-java/wiki#contents)
 
 ### 6.5 EnclosureGroup
-EnclosureGroupClientSample is a sample program enables/consume to set a common configuration across the enclosure resources of HP OneView. It invokes APIs of EnclosureGroupClient which is in sdk library to perform GET/PUT/POST/DELETE operations on enclosure group resource.
+EnclosureGroupClientSample is a sample program enables/consume to set a common configuration across the enclosure resources of HPE OneView. It invokes APIs of EnclosureGroupClient which is in sdk library to perform GET/PUT/POST/DELETE operations on enclosure group resource.
 
 #### 6.5.1 getEnclosureGroup
 
@@ -926,9 +925,6 @@ enclosureGroupCollectionDto = enclosureGroupClient.getAllEnclosureGroups(params)
 </pre>
 #### 6.5.3 createEnclosureGroup
 <pre>
-// OneView credentials 
-params = HPOneViewCredential.createCredentials(); 
-
 // create enclosure group request body 
 final EnclosureGroups enclosureGroupDto = buildTestEnclosureGroupDto(); 
 /** 
@@ -941,9 +937,6 @@ enclosureGroupReturnDto = enclosureGroupClient.createEnclosureGroup(params, encl
 </pre>
 #### 6.5.4 updateEnclosureGroup
 <pre>
-// OneView credentials 
-params = HPOneViewCredential.createCredentials(); 
- 
 // fetch resource Id using resource name 
 enclosureGroupDto = enclosureGroupClient.getEnclosureGroupByName(params, resourceName); 
 /** 
@@ -962,7 +955,7 @@ deleteMsg = enclosureGroupClient.deleteEnclosureGroup(params, resourceId);
 [Back to Top](https://github.com/HewlettPackard/oneview-sdk-java/wiki#contents)
 
 ### 6.6 Enclosure
-EnclosureClientSample is a sample program to consume the REST API of c7000 enclosure managed by HP OneView. It invokes APIs of EnclosureClient which is in sdk library to perform GET/PUT/POST/DELETE operations on the enclosure resource.
+EnclosureClientSample is a sample program to consume the REST API of c7000 enclosure managed by HPE OneView. It invokes APIs of EnclosureClient which is in sdk library to perform GET/PUT/POST/DELETE operations on the enclosure resource.
 
 #### 6.6.1 getEnclosure
 #### 6.6.1.1 getEnclosureById
@@ -1013,7 +1006,7 @@ taskResourceV2 = enclosureClient.deleteEnclosure(params, resourceId, false);
 [Back to Top](https://github.com/HewlettPackard/oneview-sdk-java/wiki#contents)
 
 ### 6.7 ServerProfile
-ServerProfileClientSample is a sample program to capture or consume the entire server configuration managed by HP OneView. It invokes APIs of ServerProfileClient which is present in the SDK library to perform the GET/PUT/POST/DELETE/COPY operations on the server profile resource.
+ServerProfileClientSample is a sample program to capture or consume the entire server configuration managed by HPE OneView. It invokes APIs of ServerProfileClient which is present in the SDK library to perform the GET/PUT/POST/DELETE/COPY operations on the server profile resource.
 
 #### 6.7.1 getServerProfile
 You can get the Server Profile using the resource ID or the resource name.
@@ -1028,9 +1021,6 @@ serverProfileDto = serverProfileClient.getServerProfileByName(params, templateNa
 
 #### 6.7.2 getAllServerProfile
 <pre>
-// OneView credentials 
-params = HPOneViewCredential.createCredentials(); 
-
 // then make sdk service call to get resource 
 serverProfileCollectionDto = serverProfileClient.getAllServerProfile(params); 
 </pre>
