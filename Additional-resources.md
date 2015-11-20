@@ -19,4 +19,4 @@
 #### HPE OneView Community
 * [HPE OneView Community Forums](http://www.hp.com/go/oneviewcommunity)
 
-Learn more about HP OneView at [hpe.com/info/oneview](https://www.hpe.com/info/oneview)
+Learn more about HPE OneView at [hpe.com/info/oneview](https://www.hpe.com/info/oneview)
