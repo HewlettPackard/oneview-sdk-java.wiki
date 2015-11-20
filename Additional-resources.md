@@ -1,5 +1,5 @@
 ####HPE OneView Python Library
-* [HPE OneView Python library source code, updates and issues tracker](https://github.com/HewlettPackard/python-hpOneView)
+* [HPE OneView Python library source code, updates, and issues tracker](https://github.com/HewlettPackard/python-hpOneView)
 
 ####HPE OneView Documentation on the HP Enterprise Information Library
 * [HPE OneView Release Notes](http://h17007.www1.hp.com/us/en/enterprise/converged-infrastructure/info-library/index.aspx?solution=oneview#.VfFWWnnou1s)
